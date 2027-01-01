@@ -1,0 +1,212 @@
+[
+ {
+  "repository": "simonw/llm",
+  "date": "2026-12-11T09:42:19.000-08:00",
+  "sha": "c5a1aecacad13f2175db300ae96607a707837d2c",
+  "title": "Remove GPT-5 and o3 models shut down by OpenAI",
+  "ci": "unknown"
+ },
+ {
+  "repository": "simonw/llm",
+  "date": "2026-09-02T12:03:52.000-07:00",
+  "sha": "f6bb51b5a7800347bd41225c53319ee74bb31f92",
+  "title": "Declare typing-extensions, add undeclared-import test, refs #1608",
+  "ci": "red"
+ },
+ {
+  "repository": "simonw/llm",
+  "date": "2026-07-29T13:51:51.000-07:00",
+  "sha": "516d44d1eeed419b4bddf08b40b9faa287ac3e9c",
+  "title": "Move the turn_search derivation SQL into llm/logs.py",
+  "ci": "green"
+ },
+ {
+  "repository": "simonw/sqlite-utils",
+  "date": "2026-12-14T14:27:55.000-08:00",
+  "sha": "40556ad6921f831cc3a757695d49d2b61d912b07",
+  "title": "Don't let extras_key overwrite an existing column (#1060)",
+  "ci": "red"
+ },
+ {
+  "repository": "simonw/sqlite-utils",
+  "date": "2026-12-10T14:26:26.000-08:00",
+  "sha": "dc38574727af02dac91c56d0f9462149b9f26eed",
+  "title": "Add Recorder.record_call() for commands that record a single Call",
+  "ci": "green"
+ },
+ {
+  "repository": "simonw/sqlite-utils",
+  "date": "2026-12-10T11:42:32.000-08:00",
+  "sha": "d9edd25ad24107e11e4a2c00a1ebb714c70f1277",
+  "title": "Make --record find migrations.py, add -R and --record-to",
+  "ci": "unknown"
+ },
+ {
+  "repository": "pytest-dev/pluggy",
+  "date": "2026-12-22T09:04:59.000+01:00",
+  "sha": "b067f05fd9d256eb535deb508a976f70628e6462",
+  "title": "Name the changelog entry after the pull request",
+  "ci": "green"
+ },
+ {
+  "repository": "pytest-dev/pluggy",
+  "date": "2026-10-09T10:52:12.000+02:00",
+  "sha": "742393e78e441a6e05249237295a79f3a37dbe01",
+  "title": "Treat every line break in a traced value as one",
+  "ci": "green"
+ },
+ {
+  "repository": "pytest-dev/pluggy",
+  "date": "2026-09-24T18:15:42.000+02:00",
+  "sha": "7741ed9c8f791bdd9f14a7cc9d6cac8cea93f2d2",
+  "title": "Add changelog fragment for the traced value rendering",
+  "ci": "unknown"
+ },
+ {
+  "repository": "python-poetry/tomlkit",
+  "date": "2026-12-04T15:09:26.000+08:00",
+  "sha": "87fc86a8d1b4d920a7ed277eaea947c6228729ed",
+  "title": "Fix invalid TOML after deleting a nested dotted key in an inline table (#732)",
+  "ci": "green"
+ },
+ {
+  "repository": "python-poetry/tomlkit",
+  "date": "2026-10-27T10:01:29.000+08:00",
+  "sha": "9e835438140b2f188205e77ece86d59a94ba9532",
+  "title": "chore: ask contributors and agents to check for duplicate open PRs",
+  "ci": "green"
+ },
+ {
+  "repository": "python-poetry/tomlkit",
+  "date": "2026-10-12T17:46:58.000+08:00",
+  "sha": "1e7053158092a588d1fa744d7d5620a45895bb13",
+  "title": "Use \", \" separator when appending to a spaced inline table (#595)",
+  "ci": "red"
+ },
+ {
+  "repository": "jd/tenacity",
+  "date": "2026-10-12T13:10:02.000Z",
+  "sha": "32ac68f0941319c0d2f4fb927f96e4ee29bb46c6",
+  "title": "feat: support Python 3.15 (#754)",
+  "ci": "green"
+ },
+ {
+  "repository": "jd/tenacity",
+  "date": "2026-03-11T14:20:45.000Z",
+  "sha": "3233040287fb03391c0ad1a5ad7404d359f8a98d",
+  "title": "feat: add `min` param and `timedelta` support to `wait_exponential_jitter` (#628)",
+  "ci": "unknown"
+ },
+ {
+  "repository": "jd/tenacity",
+  "date": "2026-02-24T15:47:49.000Z",
+  "sha": "a02b51a20fbda8fcc9051b10bad4a728882a631c",
+  "title": "fix: restore plain function composition with retry_base via | and & (#606)",
+  "ci": "unknown"
+ },
+ {
+  "repository": "agronholm/anyio",
+  "date": "2026-12-23T18:53:29.000+02:00",
+  "sha": "ba743cfc2eba8b5597bf58f6e7bc1fede69e19f4",
+  "title": "Fixed lru_cache crashing waiters on eviction and counting failed calls in currsize (#1368)",
+  "ci": "red"
+ },
+ {
+  "repository": "agronholm/anyio",
+  "date": "2026-10-05T21:15:21.000+03:00",
+  "sha": "e3dff72e07ddb1607fd9d219f047ce3b19c7e828",
+  "title": "Reject NaN deadlines on asyncio to match Trio (#1317)",
+  "ci": "green"
+ },
+ {
+  "repository": "agronholm/anyio",
+  "date": "2026-10-04T22:11:34.000+03:00",
+  "sha": "8732bc10dc4e55c9b442f322379be23375eae86e",
+  "title": "Call set_write_buffer_limits(0) for UDPSockets so that send returns once data hits the kernel (#1294)",
+  "ci": "red"
+ },
+ {
+  "repository": "expressjs/express",
+  "date": "2026-09-28T20:34:58.000-05:00",
+  "sha": "3b7e39fe74371ddabc77fed736dd22aa71c14f5c",
+  "title": "deps: bump qs minimum to 6.16.0 (#7478)",
+  "ci": "green"
+ },
+ {
+  "repository": "expressjs/express",
+  "date": "2026-08-22T22:37:48.000+02:00",
+  "sha": "8ba0c07fdcb3d7931934942afd4ce6a73806af31",
+  "title": "deps: bump body-parser to ^2.3.0 to fix CVE-2026-12590 (#7390)",
+  "ci": "green"
+ },
+ {
+  "repository": "expressjs/express",
+  "date": "2026-02-21T22:11:08.000-05:00",
+  "sha": "925a1dff1e42f1b393c977b8b77757fcf633e09f",
+  "title": "fix: bump qs minimum to ^6.14.2 for CVE-2026-2391 (#7057)",
+  "ci": "unknown"
+ },
+ {
+  "repository": "fastify/fastify",
+  "date": "2026-12-16T22:06:12.000+08:00",
+  "sha": "87b14fe8c2320ec9cbb3c1c3e09a62f07640916f",
+  "title": "docs(security): exclude pre-release versions from security releases (#7387)",
+  "ci": "green"
+ },
+ {
+  "repository": "fastify/fastify",
+  "date": "2026-11-02T10:51:17.000+01:00",
+  "sha": "b7d8fefcfbdd110eec6fbe27161f4062adc13fc5",
+  "title": "test: make handlerTimeout ended-but-not-finished test deterministic",
+  "ci": "green"
+ },
+ {
+  "repository": "fastify/fastify",
+  "date": "2026-09-25T17:57:12.000+02:00",
+  "sha": "e6860c59fcf46653d690bb5890b189732023d5b9",
+  "title": "perf: decode string bodies once instead of per chunk (#7049)",
+  "ci": "green"
+ },
+ {
+  "repository": "honojs/hono",
+  "date": "2026-11-04T19:36:11.000+09:00",
+  "sha": "8b7f9e97d661dbc8e933cf81dc36fec8d35b9146",
+  "title": "fix(aws-lambda): sanitize non-ASCII header values in API Gateway v2 events (#5483)",
+  "ci": "green"
+ },
+ {
+  "repository": "honojs/hono",
+  "date": "2026-06-02T13:55:12.000+09:00",
+  "sha": "d22ff9c6fec1b256bd72a3bcf95d73f2fd798f18",
+  "title": "fix(utils/ipaddr): expand \"::\" to eight zero groups (#4973)",
+  "ci": "green"
+ },
+ {
+  "repository": "honojs/hono",
+  "date": "2025-06-17T18:19:31.000+09:00",
+  "sha": "81ff8013c7ed1a923f96399400f9fbeea4db70a5",
+  "title": "ci: handle fork PRs in http-benchmark workflow (#4229)",
+  "ci": "unknown"
+ },
+ {
+  "repository": "axios/axios",
+  "date": "2026-12-28T17:54:40.000+02:00",
+  "sha": "8059de8caea1eeec0af16876b31bd02ec0798fc4",
+  "title": "fix(fetch): keep same-origin credentials when withCredentials is false (#11496)",
+  "ci": "unknown"
+ },
+ {
+  "repository": "axios/axios",
+  "date": "2026-11-09T10:54:00.000+02:00",
+  "sha": "c07e9818f22f0a1a206afbf2e0f27f65e7b66053",
+  "title": "docs: note that FormData parsing has a fixed depth limit (#11430)",
+  "ci": "unknown"
+ },
+ {
+  "repository": "axios/axios",
+  "date": "2026-10-15T18:05:16.000+02:00",
+  "sha": "326843a3902d73c9f6af9bad7b55e2412566a251",
+  "title": "test(no-proxy): cover the request-hostname path with a long dotted host (#11235)",
+  "ci": "unknown"
+ }
+]

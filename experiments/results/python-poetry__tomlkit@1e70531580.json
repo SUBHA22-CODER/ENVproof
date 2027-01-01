@@ -1,0 +1,139 @@
+{
+ "schema_version": 1,
+ "tool_version": "0.1.0",
+ "project": "python-poetry/tomlkit",
+ "commit": "1e7053158092a588d1fa744d7d5620a45895bb13",
+ "verdict": "inconclusive",
+ "verdict_reason": "The tests failed, but they use the submodule tests/toml-test, which ENVPROOF does not fetch.",
+ "score": null,
+ "deductions": [],
+ "checks": [
+  {
+   "id": "checkout",
+   "title": "Clean checkout",
+   "status": "passed",
+   "detail": "80 files"
+  },
+  {
+   "id": "install",
+   "title": "Fresh install",
+   "status": "passed",
+   "detail": "Python"
+  },
+  {
+   "id": "dependencies",
+   "title": "Dependencies declared",
+   "status": "passed",
+   "detail": "No gap found"
+  },
+  {
+   "id": "lockfile",
+   "title": "Lockfile",
+   "status": "passed",
+   "detail": "No gap found"
+  },
+  {
+   "id": "environment",
+   "title": "Environment variables",
+   "status": "passed",
+   "detail": "No gap found"
+  },
+  {
+   "id": "machine",
+   "title": "No machine-specific needs",
+   "status": "passed",
+   "detail": "No gap found"
+  },
+  {
+   "id": "tests",
+   "title": "Tests",
+   "status": "failed",
+   "detail": "Failed for Python"
+  }
+ ],
+ "findings": [
+  {
+   "code": "tests-failed",
+   "subject": "tests",
+   "title": "The tests failed on a clean machine",
+   "severity": "error",
+   "confidence": "confirmed",
+   "unit": "python:.",
+   "evidence": [
+    {
+     "layer": "clean_room",
+     "detail": "E   FileNotFoundError: [Errno 2] No such file or directory: '/envproof/work/tests/toml-test/tests/files-toml-1.1.0'",
+     "file": null,
+     "line": null
+    },
+    {
+     "layer": "clean_room",
+     "detail": "ERROR tests/test_toml_tests.py - FileNotFoundError: [Errno 2] No such file or directory: '/envproof/work/tests/toml-test/tests/files-toml-1.1.0'",
+     "file": null,
+     "line": null
+    }
+   ],
+   "fix": null,
+   "suppressed": false
+  }
+ ],
+ "units": [
+  {
+   "id": "python:.",
+   "ecosystem": "python",
+   "directory": ".",
+   "image": "python:3.12-slim",
+   "image_digest": "python@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76",
+   "declared": 7,
+   "observed": 1,
+   "installed": 48
+  }
+ ],
+ "phases": [
+  {
+   "unit": "python:.",
+   "name": "prepare",
+   "command": "python -m venv /envproof/venv",
+   "exit_code": 0,
+   "duration_seconds": 7.03,
+   "timed_out": false,
+   "network": true,
+   "output_tail": ""
+  },
+  {
+   "unit": "python:.",
+   "name": "install",
+   "command": "python -m venv /envproof/tools && /envproof/tools/bin/pip install -q poetry",
+   "exit_code": 0,
+   "duration_seconds": 49.73,
+   "timed_out": false,
+   "network": true,
+   "output_tail": ""
+  },
+  {
+   "unit": "python:.",
+   "name": "install",
+   "command": "poetry install --all-extras",
+   "exit_code": 0,
+   "duration_seconds": 16.91,
+   "timed_out": false,
+   "network": true,
+   "output_tail": "Installing dependencies from lock file\n\nPackage operations: 46 installs, 0 updates, 0 removals\n\n  - Installing alabaster (0.7.13)\n  - Installing babel (2.14.0)\n  - Installing beautifulsoup4 (4.12.3)\n  - Installing certifi (2024.7.4)\n  - Installing cfgv (3.3.1)\n  - Installing charset-normalizer (3.3.2)\n  - Installing coverage (7.2.7)\n  - Installing distlib (0.3.8)\n  - Installing docutils (0.17.1)\n  - Installing filelock (4.0.12)\n  - Installing furo (2022.9.29)\n  - Installing identify (2.5.24)\n  - Installing idna (3.15)\n  - Installing imagesize (1.4.1)\n  - Installing iniconfig (2.0.0)\n  - Installing jinja2 (3.1.6)\n  - Installing librt (0.8.1)\n  - Installing markupsafe (2.1.5)\n  - Installing mypy (1.19.1)\n  - Installing mypy-extensions (1.0.0)\n  - Installing nodeenv (1.8.0)\n  - Installing packaging (24.0)\n  - Installing pathspec (1.0.4)\n  - Installing platformdirs (4.0.0)\n  - Installing pluggy (1.2.0)\n  - Installing pre-commit (2.21.0)\n  - Installing pygments (2.20.0)\n  - Installing pytest (7.4.4)\n  - Installing pytest-cov (4.1.0)\n  - Installing python-discovery (1.6.1)\n  - Installing pyyaml (6.0.1)\n  - Installing requests (2.34.2)\n  - Installing setuptools (78.1.1)\n  - Installing snowballstemmer (2.2.0)\n  - Installing soupsieve (2.8.4)\n  - Installing sphinx (4.5.0)\n  - Installing sphinx-basic-ng (1.0.0b2)\n  - Installing sphinxcontrib-applehelp (1.0.2)\n  - Installing sphinxcontrib-devhelp (1.0.2)\n  - Installing sphinxcontrib-htmlhelp (2.0.0)\n  - Installing sphinxcontrib-jsmath (1.0.1)\n  - Installing sphinxcontrib-qthelp (1.0.3)\n  - Installing sphinxcontrib-serializinghtml (1.1.5)\n  - Installing typing-extensions (4.15.0)\n  - Installing urllib3 (2.8.0)\n  - Installing virtualenv (21.14.5)\n\nInstalling the current project: tomlkit (0.15.1)\n"
+  },
+  {
+   "unit": "python:.",
+   "name": "test",
+   "command": "python -m pytest",
+   "exit_code": 2,
+   "duration_seconds": 2.95,
+   "timed_out": false,
+   "network": false,
+   "output_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-7.4.4, pluggy-1.2.0\nrootdir: /envproof/work\nplugins: cov-4.1.0\ncollected 418 items / 1 error\n\n==================================== ERRORS ====================================\n__________________ ERROR collecting tests/test_toml_tests.py ___________________\ntests/test_toml_tests.py:118: in <module>\n    ) = _build_cases()\ntests/test_toml_tests.py:74: in _build_cases\n    for relpath in _load_case_list():\ntests/test_toml_tests.py:55: in _load_case_list\n    with open(FILES_LIST, encoding=\"utf-8\") as f:\nE   FileNotFoundError: [Errno 2] No such file or directory: '/envproof/work/tests/toml-test/tests/files-toml-1.1.0'\n=========================== short test summary info ============================\nERROR tests/test_toml_tests.py - FileNotFoundError: [Errno 2] No such file or directory: '/envproof/work/tests/toml-test/tests/files-toml-1.1.0'\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n=============================== 1 error in 0.89s ===============================\n"
+  }
+ ],
+ "notes": [
+  "Submodule tests/toml-test was not fetched."
+ ],
+ "started_at": "2027-01-01T11:57:39.387767Z",
+ "duration_seconds": 86.48
+}

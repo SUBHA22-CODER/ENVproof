@@ -1,0 +1,160 @@
+{
+ "schema_version": 1,
+ "tool_version": "0.1.0",
+ "project": "jd/tenacity",
+ "commit": "32ac68f0941319c0d2f4fb927f96e4ee29bb46c6",
+ "verdict": "verified",
+ "verdict_reason": "It installs and passes its tests from a clean state.",
+ "score": 100,
+ "deductions": [],
+ "checks": [
+  {
+   "id": "checkout",
+   "title": "Clean checkout",
+   "status": "passed",
+   "detail": "97 files"
+  },
+  {
+   "id": "install",
+   "title": "Fresh install",
+   "status": "passed",
+   "detail": "Python"
+  },
+  {
+   "id": "dependencies",
+   "title": "Dependencies declared",
+   "status": "passed",
+   "detail": "No gap found"
+  },
+  {
+   "id": "lockfile",
+   "title": "Lockfile",
+   "status": "not_verified",
+   "detail": "No lockfile"
+  },
+  {
+   "id": "environment",
+   "title": "Environment variables",
+   "status": "passed",
+   "detail": "No gap found"
+  },
+  {
+   "id": "machine",
+   "title": "No machine-specific needs",
+   "status": "passed",
+   "detail": "No gap found"
+  },
+  {
+   "id": "tests",
+   "title": "Tests",
+   "status": "passed",
+   "detail": "Python"
+  }
+ ],
+ "findings": [
+  {
+   "code": "transitive-dependency",
+   "subject": "sniffio",
+   "title": "sniffio works only because another package installs it",
+   "severity": "info",
+   "confidence": "confirmed",
+   "unit": "python:.",
+   "evidence": [
+    {
+     "layer": "static",
+     "detail": "Imports sniffio",
+     "file": "tenacity/asyncio/__init__.py",
+     "line": 63
+    },
+    {
+     "layer": "declared",
+     "detail": "sniffio is not declared",
+     "file": null,
+     "line": null
+    },
+    {
+     "layer": "clean_room",
+     "detail": "sniffio 1.3.1 was installed indirectly",
+     "file": null,
+     "line": null
+    }
+   ],
+   "fix": {
+    "summary": "Declare sniffio in pyproject.toml.",
+    "file": "pyproject.toml",
+    "snippet": "\"sniffio>=1.3.1\"",
+    "status": "resolves"
+   },
+   "suppressed": false
+  }
+ ],
+ "units": [
+  {
+   "id": "python:.",
+   "ecosystem": "python",
+   "directory": ".",
+   "image": "python:3.12-slim",
+   "image_digest": "python@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76",
+   "declared": 8,
+   "observed": 5,
+   "installed": 44
+  }
+ ],
+ "phases": [
+  {
+   "unit": "python:.",
+   "name": "prepare",
+   "command": "python -m venv /envproof/venv",
+   "exit_code": 0,
+   "duration_seconds": 8.14,
+   "timed_out": false,
+   "network": true,
+   "output_tail": ""
+  },
+  {
+   "unit": "python:.",
+   "name": "install",
+   "command": "python -m pip install -q --upgrade pip",
+   "exit_code": 0,
+   "duration_seconds": 7.73,
+   "timed_out": false,
+   "network": true,
+   "output_tail": ""
+  },
+  {
+   "unit": "python:.",
+   "name": "install",
+   "command": "pip install -e '.[test]'",
+   "exit_code": 0,
+   "duration_seconds": 23.42,
+   "timed_out": false,
+   "network": true,
+   "output_tail": "Obtaining file:///envproof/work\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Checking if build backend supports build_editable: started\n  Checking if build backend supports build_editable: finished with status 'done'\n  Getting requirements to build editable: started\n  Getting requirements to build editable: finished with status 'done'\n  Installing backend dependencies: started\n  Installing backend dependencies: finished with status 'done'\n  Preparing editable metadata (pyproject.toml): started\n  Preparing editable metadata (pyproject.toml): finished with status 'done'\nCollecting pytest (from tenacity==0.0.0)\n  Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)\nCollecting tornado>=6.0 (from tenacity==0.0.0)\n  Downloading tornado-6.6.2-cp311-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (2.6 kB)\nCollecting iniconfig>=2 (from pytest->tenacity==0.0.0)\n  Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)\nCollecting packaging>=24 (from pytest->tenacity==0.0.0)\n  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)\nCollecting pluggy<2,>=1.6 (from pytest->tenacity==0.0.0)\n  Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)\nCollecting pygments>=2.15 (from pytest->tenacity==0.0.0)\n  Downloading pygments-2.21.1-py3-none-any.whl.metadata (2.5 kB)\nDownloading tornado-6.6.2-cp311-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (542 kB)\nDownloading pytest-9.2.0-py3-none-any.whl (411 kB)\nUsing cached pluggy-1.7.0-py3-none-any.whl (27 kB)\nDownloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)\nUsing cached packaging-26.4-py3-none-any.whl (140 kB)\nDownloading pygments-2.21.1-py3-none-any.whl (1.3 MB)\nBuilding wheels for collected packages: tenacity\n  Building editable for tenacity (pyproject.toml): started\n  Building editable for tenacity (pyproject.toml): finished with status 'done'\n  Created wheel for tenacity: filename=tenacity-0.0.0-py3-none-any.whl size=5612 sha256=59cfa8079adecab7c0f3817d0de9f107062bfef675c5ca3ec62eede1ecede6a8\n  Stored in directory: /tmp/pip-ephem-wheel-cache-1bt8xvy4/wheels/e9/b0/df/f031588716f0d118e5633b7c780656033353057be1df69e244\nSuccessfully built tenacity\nInstalling collected packages: tornado, tenacity, pygments, pluggy, packaging, iniconfig, pytest\nSuccessfully installed iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pygments-2.21.1 pytest-9.2.0 tenacity-0.0.0 tornado-6.6.2\n"
+  },
+  {
+   "unit": "python:.",
+   "name": "install",
+   "command": "pip install --group dev",
+   "exit_code": 0,
+   "duration_seconds": 56.66,
+   "timed_out": false,
+   "network": true,
+   "output_tail": "Collecting poethepoet\n  Downloading poethepoet-0.49.0-py3-none-any.whl.metadata (7.1 kB)\nRequirement already satisfied: pytest in /envproof/venv/lib/python3.12/site-packages (9.2.0)\nRequirement already satisfied: tornado>=6.0 in /envproof/venv/lib/python3.12/site-packages (6.6.2)\nCollecting ruff==0.16.9\n  Downloading ruff-0.16.9-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (20 kB)\nCollecting mypy==2.3.1\n  Downloading mypy-2.3.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)\nCollecting sphinx\n  Downloading sphinx-9.1.1-py3-none-any.whl.metadata (5.9 kB)\nCollecting reno\n  Downloading reno-4.2.0-py3-none-any.whl.metadata (10 kB)\nCollecting trio\n  Downloading trio-0.35.0-py3-none-any.whl.metadata (8.5 kB)\nCollecting typing_extensions>=4.6.0 (from mypy==2.3.1)\n  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)\nCollecting mypy_extensions>=1.0.0 (from mypy==2.3.1)\n  Downloading mypy_extensions-1.2.0-py3-none-any.whl.metadata (1.1 kB)\nCollecting pathspec>=1.0.0 (from mypy==2.3.1)\n  Using cached pathspec-1.1.1-py3-none-any.whl.metadata (14 kB)\nCollecting librt>=0.13.0 (from mypy==2.3.1)\n  Downloading librt-0.17.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (1.3 kB)\nCollecting ast-serialize<1.0.0,>=0.6.0 (from mypy==2.3.1)\n  Downloading ast_serialize-0.13.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (1.4 kB)\nCollecting pyyaml<7.0,>=6.0.3 (from poethepoet)\n  Downloading pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)\nRequirement already satisfied: iniconfig>=2 in /envproof/venv/lib/python3.12/site-packages (from pytest) (2.3.1)\nRequirement already satisfied: packaging>=24 in /envproof/venv/lib/python3.12/site-packages (from pytest) (26.4)\nRequirement already satisfied: pluggy<2,>=1.6 in /envproof/venv/lib/python3.12/site-packages (from pytest) (1.7.0)\nRequirement already satisfied: pygments>=2.15 in /envproof/venv/lib/python3.12/site-packages (from pytest) (2.21.1)\nCollecting sphinxcontrib-applehelp>=1.0.7 (from sphinx)\n  Downloading sphinxcontrib_applehelp-2.0.0-py3-none-any.whl.metadata (2.3 kB)\nCollecting sphinxcontrib-devhelp>=1.0.6 (from sphinx)\n  Downloading sphinxcontrib_devhelp-2.0.0-py3-none-any.whl.metadata (2.3 kB)\nCollecting sphinxcontrib-htmlhelp>=2.0.6 (from sphinx)\n  Downloading sphinxcontrib_htmlhelp-2.1.0-py3-none-any.whl.metadata (2.3 kB)\nCollecting sphinxcontrib-jsmath>=1.0.1 (from sphinx)\n  Downloading sphinxcontrib_jsmath-2.0.0-py3-none-any.whl.metadata (2.6 kB)\nCollecting sphinxcontrib-qthelp>=1.0.6 (from sphinx)\n  Downloading sphinxcontrib_qthelp-2.0.0-py3-none-any.whl.metadata (2.3 kB)\nCollecting sphinxcontrib-serializinghtml>=1.1.9 (from sphinx)\n  Downloading sphinxcontrib_serializinghtml-2.0.0-py3-none-any.whl.metadata (2.4 kB)\nCollecting Jinja2>=3.1 (from sphinx)\n  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)\nCollecting docutils<0.23,>=0.21 (from sphinx)\n  Downloading docutils-0.22.4-py3-none-any.whl.metadata (15 kB)\nCollecting snowballstemmer>=2.2 (from sphinx)\n  Downloading snowballstemmer-3.2.1-py3-none-any.whl.metadata (8.1 kB)\nCollecting babel>=2.13 (from sphinx)\n  Downloading babel-2.19.0-py3-none-any.whl.metadata (2.6 kB)\nCollecting alabaster>=0.7.14 (from sphinx)\n  Downloading alabaster-1.0.0-py3-none-any.whl.metadata (2.8 kB)\nCollecting imagesize>=1.3 (from sphinx)\n  Downloading imagesize-2.0.2-py3-none-any.whl.metadata (7.2 kB)\nCollecting requests>=2.30.0 (from sphinx)\n  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)\nCollecting roman-numerals>=1.0.0 (from sphinx)\n  Downloading roman_numerals-4.1.0-py3-none-any.whl.metadata (3.3 kB)\nCollecting dulwich>=1.0.0 (from reno)\n  Downloading dulwich-1.2.22-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (6.2 kB)\nCollecting attrs>=23.2.0 (from trio)\n  Downloading attrs-26.2.0-py3-none-any.whl.metadata (10 kB)\nCollecting sortedcontainers (from trio)\n  Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata (10 kB)\nCollecting idna (from trio)\n  Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)\nCollecting outcome (from trio)\n  Downloading outcome-1.3.0.post0-py2.py3-none-any.whl.metadata (2.6 kB)\nCollecting sniffio>=1.3.0 (from trio)\n  Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)\nCollecting urllib3>=2.2.2 (from dulwich>=1.0.0->reno)\n  Downloading urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)\nCollecting MarkupSafe>=2.0 (from Jinja2>=3.1->sphinx)\n  Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)\nCollecting charset_normalizer<4,>=2 (from requests>=2.30.0->sphinx)\n  Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)\nCollecting certifi>=2023.5.7 (from requests>=2.30.0->sphinx)\n  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)\nDownloading ruff-0.16.9-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (10.4 MB)\nDownloading mypy-2.3.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (15.3 MB)\nDownloading ast_serialize-0.13.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.3 MB)\nDownloading poethepoet-0.49.0-py3-none-any.whl (195 kB)\nDownloading pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (848 kB)\nDownloading sphinx-9.1.1-py3-none-any.whl (3.9 MB)\nDownloading docutils-0.22.4-py3-none-any.whl (633 kB)\nDownloading reno-4.2.0-py3-none-any.whl (80 kB)\nDownloading trio-0.35.0-py3-none-any.whl (513 kB)\nDownloading alabaster-1.0.0-py3-none-any.whl (13 kB)\nDownloading attrs-26.2.0-py3-none-any.whl (70 kB)\nDownloading babel-2.19.0-py3-none-any.whl (11.0 MB)\nDownloading dulwich-1.2.22-cp312-cp312-manylinux_2_28_x86_64.whl (1.6 MB)\nDownloading imagesize-2.0.2-py3-none-any.whl (14 kB)\nDownloading jinja2-3.1.6-py3-none-any.whl (134 kB)\nDownloading librt-0.17.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (623 kB)\nDownloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)\nDownloading mypy_extensions-1.2.0-py3-none-any.whl (5.1 kB)\nUsing cached pathspec-1.1.1-py3-none-any.whl (57 kB)\nDownloading requests-2.34.2-py3-none-any.whl (73 kB)\nDownloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)\nDownloading idna-3.22-py3-none-any.whl (70 kB)\nDownloading urllib3-2.8.1-py3-none-any.whl (137 kB)\nDownloading certifi-2026.11.20-py3-none-any.whl (127 kB)\nDownloading roman_numerals-4.1.0-py3-none-any.whl (7.7 kB)\nDownloading sniffio-1.3.1-py3-none-any.whl (10 kB)\nDownloading snowballstemmer-3.2.1-py3-none-any.whl (115 kB)\nDownloading sphinxcontrib_applehelp-2.0.0-py3-none-any.whl (119 kB)\nDownloading sphinxcontrib_devhelp-2.0.0-py3-none-any.whl (82 kB)\nDownloading sphinxcontrib_htmlhelp-2.1.0-py3-none-any.whl (98 kB)\nDownloading sphinxcontrib_jsmath-2.0.0-py3-none-any.whl (78 kB)\nDownloading sphinxcontrib_qthelp-2.0.0-py3-none-any.whl (88 kB)\nDownloading sphinxcontrib_serializinghtml-2.0.0-py3-none-any.whl (92 kB)\nDownloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)\nDownloading outcome-1.3.0.post0-py2.py3-none-any.whl (10 kB)\nDownloading sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)\nInstalling collected packages: sortedcontainers, urllib3, typing_extensions, sphinxcontrib-serializinghtml, sphinxcontrib-qthelp, sphinxcontrib-jsmath, sphinxcontrib-htmlhelp, sphinxcontrib-devhelp, sphinxcontrib-applehelp, snowballstemmer, sniffio, ruff, roman-numerals, pyyaml, pathspec, mypy_extensions, MarkupSafe, imagesize, idna, docutils, charset_normalizer, certifi, babel, attrs, ast-serialize, alabaster, requests, poethepoet, outcome, librt, Jinja2, dulwich, trio, sphinx, reno, mypy\nSuccessfully installed Jinja2-3.1.6 MarkupSafe-3.0.4 alabaster-1.0.0 ast-serialize-0.13.1 attrs-26.2.0 babel-2.19.0 certifi-2026.11.20 charset_normalizer-3.5.3 docutils-0.22.4 dulwich-1.2.22 idna-3.22 imagesize-2.0.2 librt-0.17.0 mypy-2.3.1 mypy_extensions-1.2.0 outcome-1.3.0.post0 pathspec-1.1.1 poethepoet-0.49.0 pyyaml-6.0.5 reno-4.2.0 requests-2.34.2 roman-numerals-4.1.0 ruff-0.16.9 sniffio-1.3.1 snowballstemmer-3.2.1 sortedcontainers-2.4.0 sphinx-9.1.1 sphinxcontrib-applehelp-2.0.0 sphinxcontrib-devhelp-2.0.0 sphinxcontrib-htmlhelp-2.1.0 sphinxcontrib-jsmath-2.0.0 sphinxcontrib-qthelp-2.0.0 sphinxcontrib-serializinghtml-2.0.0 trio-0.35.0 typing_extensions-4.16.0 urllib3-2.8.1\n"
+  },
+  {
+   "unit": "python:.",
+   "name": "test",
+   "command": "python -m pytest",
+   "exit_code": 0,
+   "duration_seconds": 5.64,
+   "timed_out": false,
+   "network": false,
+   "output_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0\nrootdir: /envproof/work\nconfigfile: pyproject.toml\ncollected 185 items\n\ntests/test_after.py ...                                                  [  1%]\ntests/test_asyncio.py ...............................                    [ 18%]\ntests/test_issue_478.py ..                                               [ 19%]\ntests/test_tenacity.py ................................................. [ 45%]\n........................................................................ [ 84%]\n.....................                                                    [ 96%]\ntests/test_tornado.py .....                                              [ 98%]\ntests/test_utils.py ..                                                   [100%]\n\n============================= 185 passed in 3.87s ==============================\n"
+  }
+ ],
+ "notes": [
+  "Python: The version comes from git tags, so a placeholder version was supplied."
+ ],
+ "started_at": "2027-01-01T11:58:27.087560Z",
+ "duration_seconds": 113.56
+}

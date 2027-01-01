@@ -1,0 +1,76 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "envproof"
+version = "0.1.0"
+description = "Checks that a repository installs and passes its tests from a clean environment, and explains why when it does not."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["packaging>=24", "pydantic>=2.10", "typer>=0.15"]
+
+[project.optional-dependencies]
+server = [
+  "alembic>=1.14",
+  "celery>=5.5",
+  "fastapi>=0.120",
+  "httpx>=0.28",
+  "prometheus-client>=0.21",
+  "psycopg[binary]>=3.2",
+  "pydantic-settings>=2.7",
+  "pyjwt[crypto]>=2.10",
+  "redis>=5.2",
+  "sqlalchemy>=2.0.36",
+  "uvicorn>=0.34",
+]
+
+[dependency-groups]
+dev = ["mypy>=1.14", "pytest>=8.3", "pytest-cov>=6", "pytest-xdist>=3.6", "ruff>=0.9"]
+
+[project.scripts]
+envproof = "envproof.cli:app"
+envproof-server = "envproof.server.manage:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/envproof"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "docs", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["tests/fixtures"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF", "PL", "PT"]
+ignore = ["PLR0913", "PLR0917", "PLR2004", "PLR0911", "PLR0912", "PLR0915", "PLC0415", "S603", "S607"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["E501", "S101", "S105", "S106", "PLC2701"]
+"src/envproof/sandbox/observers/*" = ["S104", "S110", "SIM105", "RUF005", "UP031"]
+"src/envproof/analysis/mapping.py" = ["E501"]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+files = ["src/envproof"]
+exclude = ["sandbox/observers/"]
+mypy_path = "src"
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["celery.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["fixtures"]
+markers = [
+  "sandbox: starts real Docker containers",
+  "postgres: needs ENVPROOF_TEST_DATABASE_URL",
+]
+addopts = "-ra --strict-markers"

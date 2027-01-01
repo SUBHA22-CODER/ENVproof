@@ -1,0 +1,85 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: { python: ["3.11", "3.13"] }
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env: { POSTGRES_PASSWORD: test }
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+      redis:
+        image: redis:8-alpine
+        ports: ["6379:6379"]
+    env:
+      ENVPROOF_TEST_DATABASE_URL: postgresql+psycopg://postgres:test@127.0.0.1:5432/postgres
+      ENVPROOF_TEST_REDIS_URL: redis://127.0.0.1:6379/0
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v6
+        with: { python-version: "${{ matrix.python }}", cache: pip, cache-dependency-path: requirements.lock }
+      - run: pip install --require-hashes -r requirements.lock
+      - run: pip install -e . ruff mypy pytest pytest-cov pytest-xdist
+      - run: ruff check . && ruff format --check .
+      - run: mypy
+      - run: pytest tests/unit tests/server -n auto --cov=envproof --cov-report=term
+      - run: python tests/performance/static_analysis.py
+
+  sandbox:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.13" }
+      - run: pip install -e . pytest pytest-xdist
+      - run: pytest tests/sandbox -n 3
+
+  stack:
+    name: Full stack in the browser
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v6
+        with: { node-version: 24, cache: npm, cache-dependency-path: web/package-lock.json }
+      - name: Start the stack
+        run: |
+          {
+            echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)"
+            echo "DOCKER_GID=$(stat -c %g /var/run/docker.sock)"
+            echo "ENVPROOF_REQUESTS_PER_MINUTE=100000"
+          } > .env
+          docker compose up --build --detach --wait
+      - name: Add demo runs
+        run: |
+          docker compose run --rm -T --no-deps -v "$PWD/tests/fixtures:/fixtures:ro" -v "$PWD/scripts:/scripts:ro" \
+            worker python /scripts/seed_demo.py /fixtures > tokens
+          sed 's/.*=/::add-mask::/' tokens
+          cat tokens >> "$GITHUB_ENV"
+      - working-directory: web
+        run: npm ci && npx playwright install --with-deps chromium && npm run typecheck && npm run test:e2e
+      - if: failure()
+        run: docker compose logs --tail 200
+
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - run: pipx run pip-audit --disable-pip --require-hashes -r requirements.lock
+      - run: npm audit --audit-level=high
+        working-directory: web

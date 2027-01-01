@@ -1,0 +1,6 @@
+{
+  "name": "node-gaps",
+  "private": true,
+  "scripts": { "test": "node --test" },
+  "dependencies": { "debug": "4.4.0" }
+}

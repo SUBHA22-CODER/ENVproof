@@ -1,0 +1,173 @@
+{
+ "schema_version": 1,
+ "tool_version": "0.1.0",
+ "project": "pytest-dev/pluggy",
+ "commit": "7741ed9c8f791bdd9f14a7cc9d6cac8cea93f2d2",
+ "verdict": "verified",
+ "verdict_reason": "It installs and passes its tests from a clean state.",
+ "score": 100,
+ "deductions": [],
+ "checks": [
+  {
+   "id": "checkout",
+   "title": "Clean checkout",
+   "status": "passed",
+   "detail": "94 files"
+  },
+  {
+   "id": "install",
+   "title": "Fresh install",
+   "status": "passed",
+   "detail": "Python"
+  },
+  {
+   "id": "dependencies",
+   "title": "Dependencies declared",
+   "status": "passed",
+   "detail": "No gap found"
+  },
+  {
+   "id": "lockfile",
+   "title": "Lockfile",
+   "status": "passed",
+   "detail": "No gap found"
+  },
+  {
+   "id": "environment",
+   "title": "Environment variables",
+   "status": "passed",
+   "detail": "No gap found"
+  },
+  {
+   "id": "machine",
+   "title": "No machine-specific needs",
+   "status": "passed",
+   "detail": "No gap found"
+  },
+  {
+   "id": "tests",
+   "title": "Tests",
+   "status": "passed",
+   "detail": "Python"
+  }
+ ],
+ "findings": [
+  {
+   "code": "missing-system-tool",
+   "subject": "file",
+   "title": "The code runs file, which a clean machine lacks",
+   "severity": "info",
+   "confidence": "likely",
+   "unit": "python:.",
+   "evidence": [
+    {
+     "layer": "runtime",
+     "detail": "Tried to run file",
+     "file": "src/pluggy/_execution.py",
+     "line": 126
+    },
+    {
+     "layer": "declared",
+     "detail": "file is not in system_packages",
+     "file": null,
+     "line": null
+    }
+   ],
+   "fix": {
+    "summary": "Document it in your setup instructions and declare it for ENVPROOF.",
+    "file": ".envproof.toml",
+    "snippet": "system_packages = [\"file\"]",
+    "status": "suggested"
+   },
+   "suppressed": false
+  },
+  {
+   "code": "missing-system-tool",
+   "subject": "git",
+   "title": "The code runs git, which a clean machine lacks",
+   "severity": "info",
+   "confidence": "likely",
+   "unit": "python:.",
+   "evidence": [
+    {
+     "layer": "runtime",
+     "detail": "Tried to run git",
+     "file": "src/pluggy/_execution.py",
+     "line": 126
+    },
+    {
+     "layer": "declared",
+     "detail": "git is not in system_packages",
+     "file": null,
+     "line": null
+    }
+   ],
+   "fix": {
+    "summary": "Document it in your setup instructions and declare it for ENVPROOF.",
+    "file": ".envproof.toml",
+    "snippet": "system_packages = [\"git\"]",
+    "status": "suggested"
+   },
+   "suppressed": false
+  }
+ ],
+ "units": [
+  {
+   "id": "python:.",
+   "ecosystem": "python",
+   "directory": ".",
+   "image": "python:3.12-slim",
+   "image_digest": "python@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76",
+   "declared": 5,
+   "observed": 4,
+   "installed": 24
+  }
+ ],
+ "phases": [
+  {
+   "unit": "python:.",
+   "name": "prepare",
+   "command": "python -m venv /envproof/venv",
+   "exit_code": 0,
+   "duration_seconds": 10.86,
+   "timed_out": false,
+   "network": true,
+   "output_tail": ""
+  },
+  {
+   "unit": "python:.",
+   "name": "install",
+   "command": "python -m venv /envproof/tools && /envproof/tools/bin/pip install -q uv",
+   "exit_code": 0,
+   "duration_seconds": 15.92,
+   "timed_out": false,
+   "network": true,
+   "output_tail": ""
+  },
+  {
+   "unit": "python:.",
+   "name": "install",
+   "command": "uv sync --locked --all-groups",
+   "exit_code": 0,
+   "duration_seconds": 7.45,
+   "timed_out": false,
+   "network": true,
+   "output_tail": "Resolved 26 packages in 1ms\n   Building pluggy @ file:///envproof/work\nDownloading virtualenv (7.2MiB)\nDownloading pygments (1.2MiB)\n Downloaded pygments\n Downloaded virtualenv\n      Built pluggy @ file:///envproof/work\nPrepared 23 packages in 6.50s\nInstalled 23 packages in 251ms\n + cachetools==7.0.6\n + cfgv==3.5.0\n + colorama==0.4.6\n + coverage==7.13.5\n + distlib==0.4.0\n + filelock==3.29.0\n + identify==2.6.19\n + iniconfig==2.3.0\n + nodeenv==1.10.0\n + packaging==26.2\n + platformdirs==4.9.6\n + pluggy==0.0.0 (from file:///envproof/work)\n + pre-commit==4.6.0\n + py-cpuinfo==9.0.0\n + pygments==2.20.0\n + pyproject-api==1.10.0\n + pytest==9.0.3\n + pytest-benchmark==5.2.3\n + python-discovery==1.2.2\n + pyyaml==6.0.3\n + tomli-w==1.2.0\n + tox==4.53.0\n + virtualenv==21.3.0\n"
+  },
+  {
+   "unit": "python:.",
+   "name": "test",
+   "command": "python -m pytest",
+   "exit_code": 0,
+   "duration_seconds": 3.92,
+   "timed_out": false,
+   "network": false,
+   "output_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-9.0.3, pluggy-0.0.0\nbenchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /envproof/work\nconfigfile: tox.ini\ntestpaths: testing\nplugins: benchmark-5.2.3\ncollected 201 items\n\ntesting/test_details.py ...............                                  [  7%]\ntesting/test_helpers.py ................                                 [ 15%]\ntesting/test_hookcaller.py .......................                       [ 26%]\ntesting/test_invocations.py ..........................                   [ 39%]\ntesting/test_multicall.py ........................                       [ 51%]\ntesting/test_pluginmanager.py .......................................... [ 72%]\n............................                                             [ 86%]\ntesting/test_result.py .                                                 [ 87%]\ntesting/test_tracer.py ......................                            [ 98%]\ntesting/test_warnings.py ....                                            [100%]\n\n============================= 201 passed in 1.34s ==============================\n"
+  }
+ ],
+ "notes": [
+  "Python: The version comes from git tags, so a placeholder version was supplied."
+ ],
+ "started_at": "2027-01-01T11:56:48.245566Z",
+ "duration_seconds": 47.14
+}

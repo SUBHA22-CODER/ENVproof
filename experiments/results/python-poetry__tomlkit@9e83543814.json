@@ -1,0 +1,139 @@
+{
+ "schema_version": 1,
+ "tool_version": "0.1.0",
+ "project": "python-poetry/tomlkit",
+ "commit": "9e835438140b2f188205e77ece86d59a94ba9532",
+ "verdict": "inconclusive",
+ "verdict_reason": "The tests failed, but they use the submodule tests/toml-test, which ENVPROOF does not fetch.",
+ "score": null,
+ "deductions": [],
+ "checks": [
+  {
+   "id": "checkout",
+   "title": "Clean checkout",
+   "status": "passed",
+   "detail": "82 files"
+  },
+  {
+   "id": "install",
+   "title": "Fresh install",
+   "status": "passed",
+   "detail": "Python"
+  },
+  {
+   "id": "dependencies",
+   "title": "Dependencies declared",
+   "status": "passed",
+   "detail": "No gap found"
+  },
+  {
+   "id": "lockfile",
+   "title": "Lockfile",
+   "status": "passed",
+   "detail": "No gap found"
+  },
+  {
+   "id": "environment",
+   "title": "Environment variables",
+   "status": "passed",
+   "detail": "No gap found"
+  },
+  {
+   "id": "machine",
+   "title": "No machine-specific needs",
+   "status": "passed",
+   "detail": "No gap found"
+  },
+  {
+   "id": "tests",
+   "title": "Tests",
+   "status": "failed",
+   "detail": "Failed for Python"
+  }
+ ],
+ "findings": [
+  {
+   "code": "tests-failed",
+   "subject": "tests",
+   "title": "The tests failed on a clean machine",
+   "severity": "error",
+   "confidence": "confirmed",
+   "unit": "python:.",
+   "evidence": [
+    {
+     "layer": "clean_room",
+     "detail": "E   FileNotFoundError: [Errno 2] No such file or directory: '/envproof/work/tests/toml-test/tests/files-toml-1.1.0'",
+     "file": null,
+     "line": null
+    },
+    {
+     "layer": "clean_room",
+     "detail": "ERROR tests/test_toml_tests.py - FileNotFoundError: [Errno 2] No such file or directory: '/envproof/work/tests/toml-test/tests/files-toml-1.1.0'",
+     "file": null,
+     "line": null
+    }
+   ],
+   "fix": null,
+   "suppressed": false
+  }
+ ],
+ "units": [
+  {
+   "id": "python:.",
+   "ecosystem": "python",
+   "directory": ".",
+   "image": "python:3.12-slim",
+   "image_digest": "python@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76",
+   "declared": 7,
+   "observed": 1,
+   "installed": 47
+  }
+ ],
+ "phases": [
+  {
+   "unit": "python:.",
+   "name": "prepare",
+   "command": "python -m venv /envproof/venv",
+   "exit_code": 0,
+   "duration_seconds": 8.83,
+   "timed_out": false,
+   "network": true,
+   "output_tail": ""
+  },
+  {
+   "unit": "python:.",
+   "name": "install",
+   "command": "python -m venv /envproof/tools && /envproof/tools/bin/pip install -q uv",
+   "exit_code": 0,
+   "duration_seconds": 31.33,
+   "timed_out": false,
+   "network": true,
+   "output_tail": ""
+  },
+  {
+   "unit": "python:.",
+   "name": "install",
+   "command": "uv sync --locked --all-groups",
+   "exit_code": 0,
+   "duration_seconds": 15.0,
+   "timed_out": false,
+   "network": true,
+   "output_tail": "Resolved 63 packages in 4.72s\n   Building tomlkit @ file:///envproof/work\nDownloading mypy (13.0MiB)\nDownloading babel (9.7MiB)\nDownloading sphinx (3.0MiB)\nDownloading pygments (1.2MiB)\nDownloading virtualenv (5.3MiB)\n Downloaded pygments\n Downloaded sphinx\n Downloaded virtualenv\n      Built tomlkit @ file:///envproof/work\n Downloaded babel\n Downloaded mypy\nPrepared 46 packages in 6.98s\nInstalled 46 packages in 1.93s\n + alabaster==0.7.16\n + babel==2.18.0\n + beautifulsoup4==4.15.0\n + certifi==2026.10.19\n + cfgv==3.5.0\n + charset-normalizer==3.5.2\n + coverage==7.16.2\n + distlib==0.4.3\n + docutils==0.17.1\n + filelock==4.2.0\n + furo==2022.9.29\n + identify==2.6.20\n + idna==3.20\n + imagesize==2.0.1\n + iniconfig==2.3.1\n + jinja2==3.1.6\n + librt==0.16.0\n + markupsafe==3.0.4\n + mypy==1.19.1\n + mypy-extensions==1.1.0\n + nodeenv==1.11.0\n + packaging==26.3\n + pathspec==1.1.1\n + platformdirs==4.13.3\n + pluggy==1.7.0\n + pre-commit==2.21.0\n + pygments==2.21.0\n + pytest==7.4.4\n + pytest-cov==4.1.0\n + python-discovery==1.6.2\n + pyyaml==6.0.3\n + requests==2.34.2\n + snowballstemmer==3.1.1\n + soupsieve==2.9\n + sphinx==4.5.0\n + sphinx-basic-ng==1.0.0b2\n + sphinxcontrib-applehelp==2.0.0\n + sphinxcontrib-devhelp==2.0.0\n + sphinxcontrib-htmlhelp==2.1.0\n + sphinxcontrib-jsmath==1.0.1\n + sphinxcontrib-qthelp==2.0.0\n + sphinxcontrib-serializinghtml==2.0.0\n + tomlkit==0.15.2 (from file:///envproof/work)\n + typing-extensions==4.16.0\n + urllib3==2.8.0\n + virtualenv==21.14.13\n"
+  },
+  {
+   "unit": "python:.",
+   "name": "test",
+   "command": "python -m pytest",
+   "exit_code": 2,
+   "duration_seconds": 3.2,
+   "timed_out": false,
+   "network": false,
+   "output_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-7.4.4, pluggy-1.7.0\nrootdir: /envproof/work\nplugins: platformdirs-4.13.3, cov-4.1.0\ncollected 532 items / 1 error\n\n==================================== ERRORS ====================================\n__________________ ERROR collecting tests/test_toml_tests.py ___________________\ntests/test_toml_tests.py:118: in <module>\n    ) = _build_cases()\ntests/test_toml_tests.py:74: in _build_cases\n    for relpath in _load_case_list():\ntests/test_toml_tests.py:55: in _load_case_list\n    with open(FILES_LIST, encoding=\"utf-8\") as f:\nE   FileNotFoundError: [Errno 2] No such file or directory: '/envproof/work/tests/toml-test/tests/files-toml-1.1.0'\n=========================== short test summary info ============================\nERROR tests/test_toml_tests.py - FileNotFoundError: [Errno 2] No such file or directory: '/envproof/work/tests/toml-test/tests/files-toml-1.1.0'\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n=============================== 1 error in 1.18s ===============================\n"
+  }
+ ],
+ "notes": [
+  "Submodule tests/toml-test was not fetched."
+ ],
+ "started_at": "2027-01-01T11:57:22.911982Z",
+ "duration_seconds": 68.39
+}

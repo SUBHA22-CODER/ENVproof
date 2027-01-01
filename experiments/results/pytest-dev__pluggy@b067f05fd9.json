@@ -1,0 +1,173 @@
+{
+ "schema_version": 1,
+ "tool_version": "0.1.0",
+ "project": "pytest-dev/pluggy",
+ "commit": "b067f05fd9d256eb535deb508a976f70628e6462",
+ "verdict": "verified",
+ "verdict_reason": "It installs and passes its tests from a clean state.",
+ "score": 100,
+ "deductions": [],
+ "checks": [
+  {
+   "id": "checkout",
+   "title": "Clean checkout",
+   "status": "passed",
+   "detail": "88 files"
+  },
+  {
+   "id": "install",
+   "title": "Fresh install",
+   "status": "passed",
+   "detail": "Python"
+  },
+  {
+   "id": "dependencies",
+   "title": "Dependencies declared",
+   "status": "passed",
+   "detail": "No gap found"
+  },
+  {
+   "id": "lockfile",
+   "title": "Lockfile",
+   "status": "passed",
+   "detail": "No gap found"
+  },
+  {
+   "id": "environment",
+   "title": "Environment variables",
+   "status": "passed",
+   "detail": "No gap found"
+  },
+  {
+   "id": "machine",
+   "title": "No machine-specific needs",
+   "status": "passed",
+   "detail": "No gap found"
+  },
+  {
+   "id": "tests",
+   "title": "Tests",
+   "status": "passed",
+   "detail": "Python"
+  }
+ ],
+ "findings": [
+  {
+   "code": "missing-system-tool",
+   "subject": "file",
+   "title": "The code runs file, which a clean machine lacks",
+   "severity": "info",
+   "confidence": "likely",
+   "unit": "python:.",
+   "evidence": [
+    {
+     "layer": "runtime",
+     "detail": "Tried to run file",
+     "file": "src/pluggy/_execution.py",
+     "line": 147
+    },
+    {
+     "layer": "declared",
+     "detail": "file is not in system_packages",
+     "file": null,
+     "line": null
+    }
+   ],
+   "fix": {
+    "summary": "Document it in your setup instructions and declare it for ENVPROOF.",
+    "file": ".envproof.toml",
+    "snippet": "system_packages = [\"file\"]",
+    "status": "suggested"
+   },
+   "suppressed": false
+  },
+  {
+   "code": "missing-system-tool",
+   "subject": "git",
+   "title": "The code runs git, which a clean machine lacks",
+   "severity": "info",
+   "confidence": "likely",
+   "unit": "python:.",
+   "evidence": [
+    {
+     "layer": "runtime",
+     "detail": "Tried to run git",
+     "file": "src/pluggy/_execution.py",
+     "line": 147
+    },
+    {
+     "layer": "declared",
+     "detail": "git is not in system_packages",
+     "file": null,
+     "line": null
+    }
+   ],
+   "fix": {
+    "summary": "Document it in your setup instructions and declare it for ENVPROOF.",
+    "file": ".envproof.toml",
+    "snippet": "system_packages = [\"git\"]",
+    "status": "suggested"
+   },
+   "suppressed": false
+  }
+ ],
+ "units": [
+  {
+   "id": "python:.",
+   "ecosystem": "python",
+   "directory": ".",
+   "image": "python:3.12-slim",
+   "image_digest": "python@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76",
+   "declared": 4,
+   "observed": 4,
+   "installed": 19
+  }
+ ],
+ "phases": [
+  {
+   "unit": "python:.",
+   "name": "prepare",
+   "command": "python -m venv /envproof/venv",
+   "exit_code": 0,
+   "duration_seconds": 8.58,
+   "timed_out": false,
+   "network": true,
+   "output_tail": ""
+  },
+  {
+   "unit": "python:.",
+   "name": "install",
+   "command": "python -m venv /envproof/tools && /envproof/tools/bin/pip install -q uv",
+   "exit_code": 0,
+   "duration_seconds": 18.09,
+   "timed_out": false,
+   "network": true,
+   "output_tail": ""
+  },
+  {
+   "unit": "python:.",
+   "name": "install",
+   "command": "uv sync --locked --all-groups",
+   "exit_code": 0,
+   "duration_seconds": 8.19,
+   "timed_out": false,
+   "network": true,
+   "output_tail": "Resolved 19 packages in 1ms\n   Building pluggy @ file:///envproof/work\nDownloading pygments (1.2MiB)\nDownloading virtualenv (2.9MiB)\n Downloaded pygments\n Downloaded virtualenv\n      Built pluggy @ file:///envproof/work\nPrepared 18 packages in 7.32s\nInstalled 18 packages in 224ms\n + cfgv==3.5.0\n + coverage==7.18.0\n + distlib==0.4.5\n + filelock==4.6.0\n + identify==2.6.20\n + iniconfig==2.3.1\n + nodeenv==1.12.0\n + packaging==26.4\n + platformdirs==4.15.0\n + pluggy==0.0.0 (from file:///envproof/work)\n + pre-commit==4.7.0\n + py-cpuinfo2==10.1.1\n + pygments==2.21.0\n + pytest==9.2.0\n + pytest-benchmark==5.3.1\n + python-discovery==1.9.13\n + pyyaml==6.0.4\n + virtualenv==21.18.0\n"
+  },
+  {
+   "unit": "python:.",
+   "name": "test",
+   "command": "python -m pytest",
+   "exit_code": 0,
+   "duration_seconds": 5.78,
+   "timed_out": false,
+   "network": false,
+   "output_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-9.2.0, pluggy-0.0.0\nbenchmark: 5.3.1 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /envproof/work\nconfigfile: tox.ini\ntestpaths: testing\nplugins: benchmark-5.3.1, platformdirs-4.15.0\ncollected 229 items\n\ntesting/test_details.py .................                                [  7%]\ntesting/test_helpers.py .................                                [ 14%]\ntesting/test_hookcaller.py .......................                       [ 24%]\ntesting/test_invocations.py ............................                 [ 37%]\ntesting/test_multicall.py ........................                       [ 47%]\ntesting/test_pluginmanager.py .......................................... [ 65%]\n.......................................                                  [ 82%]\ntesting/test_result.py .                                                 [ 83%]\ntesting/test_tracer.py ..................................                [ 98%]\ntesting/test_warnings.py ....                                            [100%]\n\n============================= 229 passed in 1.78s ==============================\n"
+  }
+ ],
+ "notes": [
+  "Python: The version comes from git tags, so a placeholder version was supplied."
+ ],
+ "started_at": "2027-01-01T11:56:02.585937Z",
+ "duration_seconds": 65.23
+}

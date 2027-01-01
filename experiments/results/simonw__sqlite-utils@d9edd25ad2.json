@@ -1,0 +1,146 @@
+{
+ "schema_version": 1,
+ "tool_version": "0.1.0",
+ "project": "simonw/sqlite-utils",
+ "commit": "d9edd25ad24107e11e4a2c00a1ebb714c70f1277",
+ "verdict": "verified",
+ "verdict_reason": "It installs and passes its tests from a clean state.",
+ "score": 100,
+ "deductions": [],
+ "checks": [
+  {
+   "id": "checkout",
+   "title": "Clean checkout",
+   "status": "passed",
+   "detail": "111 files"
+  },
+  {
+   "id": "install",
+   "title": "Fresh install",
+   "status": "passed",
+   "detail": "Python"
+  },
+  {
+   "id": "dependencies",
+   "title": "Dependencies declared",
+   "status": "passed",
+   "detail": "No gap found"
+  },
+  {
+   "id": "lockfile",
+   "title": "Lockfile",
+   "status": "not_verified",
+   "detail": "No lockfile"
+  },
+  {
+   "id": "environment",
+   "title": "Environment variables",
+   "status": "passed",
+   "detail": "No gap found"
+  },
+  {
+   "id": "machine",
+   "title": "No machine-specific needs",
+   "status": "passed",
+   "detail": "No gap found"
+  },
+  {
+   "id": "tests",
+   "title": "Tests",
+   "status": "passed",
+   "detail": "Python"
+  }
+ ],
+ "findings": [
+  {
+   "code": "unused-dependency",
+   "subject": "pip",
+   "title": "pip is declared but no import of it was found",
+   "severity": "info",
+   "confidence": "possible",
+   "unit": "python:.",
+   "evidence": [
+    {
+     "layer": "declared",
+     "detail": "Declared for runtime",
+     "file": "pyproject.toml",
+     "line": null
+    }
+   ],
+   "fix": {
+    "summary": "Remove it if nothing loads it indirectly, for example as a plugin.",
+    "file": null,
+    "snippet": null,
+    "status": "suggested"
+   },
+   "suppressed": false
+  }
+ ],
+ "units": [
+  {
+   "id": "python:.",
+   "ecosystem": "python",
+   "directory": ".",
+   "image": "python:3.12-slim",
+   "image_digest": "python@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76",
+   "declared": 26,
+   "observed": 12,
+   "installed": 38
+  }
+ ],
+ "phases": [
+  {
+   "unit": "python:.",
+   "name": "prepare",
+   "command": "python -m venv /envproof/venv",
+   "exit_code": 0,
+   "duration_seconds": 9.27,
+   "timed_out": false,
+   "network": true,
+   "output_tail": ""
+  },
+  {
+   "unit": "python:.",
+   "name": "install",
+   "command": "python -m pip install -q --upgrade pip",
+   "exit_code": 0,
+   "duration_seconds": 11.44,
+   "timed_out": false,
+   "network": true,
+   "output_tail": ""
+  },
+  {
+   "unit": "python:.",
+   "name": "install",
+   "command": "pip install -e .",
+   "exit_code": 0,
+   "duration_seconds": 19.27,
+   "timed_out": false,
+   "network": true,
+   "output_tail": "Obtaining file:///envproof/work\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Checking if build backend supports build_editable: started\n  Checking if build backend supports build_editable: finished with status 'done'\n  Getting requirements to build editable: started\n  Getting requirements to build editable: finished with status 'done'\n  Preparing editable metadata (pyproject.toml): started\n  Preparing editable metadata (pyproject.toml): finished with status 'done'\nCollecting click>=8.3.1 (from sqlite-utils==4.2.2)\n  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)\nCollecting click-default-group>=1.2.3 (from sqlite-utils==4.2.2)\n  Downloading click_default_group-1.2.4-py2.py3-none-any.whl.metadata (2.8 kB)\nCollecting pluggy (from sqlite-utils==4.2.2)\n  Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)\nCollecting python-dateutil (from sqlite-utils==4.2.2)\n  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)\nCollecting sqlite-fts4 (from sqlite-utils==4.2.2)\n  Downloading sqlite_fts4-1.0.3-py3-none-any.whl.metadata (6.6 kB)\nCollecting tabulate (from sqlite-utils==4.2.2)\n  Downloading tabulate-0.10.0-py3-none-any.whl.metadata (40 kB)\nRequirement already satisfied: pip in /envproof/venv/lib/python3.12/site-packages (from sqlite-utils==4.2.2) (26.3.1)\nCollecting tzdata (from python-dateutil->sqlite-utils==4.2.2)\n  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)\nDownloading click-8.5.1-py3-none-any.whl (126 kB)\nDownloading click_default_group-1.2.4-py2.py3-none-any.whl (4.1 kB)\nDownloading pluggy-1.7.0-py3-none-any.whl (27 kB)\nDownloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)\nDownloading sqlite_fts4-1.0.3-py3-none-any.whl (10.0 kB)\nDownloading tabulate-0.10.0-py3-none-any.whl (39 kB)\nDownloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)\nBuilding wheels for collected packages: sqlite-utils\n  Building editable for sqlite-utils (pyproject.toml): started\n  Building editable for sqlite-utils (pyproject.toml): finished with status 'done'\n  /tmp/pip-build-env-xglwxaai/overlay/lib/python3.12/site-packages/setuptools/command/editable_wheel.py:354: BuildBackendWarning: Editable installation.\n  !!\n  \n          ********************************************************************************\n          Please be careful with folders in your working directory with the same\n          name as your package as they may take precedence during imports.\n          ********************************************************************************\n  \n  !!\n    with strategy, WheelFile(wheel_path, \"w\") as wheel_obj:\n  Created wheel for sqlite-utils: filename=sqlite_utils-4.2.2-0.editable-py3-none-any.whl size=9425 sha256=df1dac9ef6235481582f53833d312b63160edef57a1499517160e65b59ced7d3\n  Stored in directory: /tmp/pip-ephem-wheel-cache-r7lo9fcy/wheels/e9/b0/df/f031588716f0d118e5633b7c780656033353057be1df69e244\nSuccessfully built sqlite-utils\nInstalling collected packages: sqlite-fts4, tzdata, tabulate, pluggy, click, python-dateutil, click-default-group, sqlite-utils\nSuccessfully installed click-8.5.1 click-default-group-1.2.4 pluggy-1.7.0 python-dateutil-4.0.0 sqlite-fts4-1.0.3 sqlite-utils-4.2.2 tabulate-0.10.0 tzdata-2026.6\n"
+  },
+  {
+   "unit": "python:.",
+   "name": "install",
+   "command": "pip install --group dev",
+   "exit_code": 0,
+   "duration_seconds": 46.67,
+   "timed_out": false,
+   "network": true,
+   "output_tail": "Collecting black>=26.3.1\n  Downloading black-26.12.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (124 kB)\nRequirement already satisfied: click>=8.4.2 in /envproof/venv/lib/python3.12/site-packages (8.5.1)\nCollecting cogapp\n  Downloading cogapp-3.6.1-py3-none-any.whl.metadata (3.3 kB)\nCollecting hypothesis\n  Downloading hypothesis-6.179.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.4 kB)\nCollecting pytest\n  Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)\nCollecting data-science-types\n  Downloading data_science_types-0.2.23-py3-none-any.whl.metadata (5.4 kB)\nCollecting mypy\n  Downloading mypy-2.5.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)\nCollecting types-click\n  Downloading types_click-7.1.8-py3-none-any.whl.metadata (1.0 kB)\nCollecting types-pluggy\n  Downloading types_pluggy-1.2.0.20240106-py3-none-any.whl.metadata (1.7 kB)\nCollecting types-python-dateutil\n  Downloading types_python_dateutil-2.9.0.20261223-py3-none-any.whl.metadata (1.9 kB)\nCollecting types-tabulate\n  Downloading types_tabulate-0.10.0.20261223-py3-none-any.whl.metadata (1.8 kB)\nCollecting flake8\n  Downloading flake8-7.5.0-py2.py3-none-any.whl.metadata (3.8 kB)\nCollecting flake8-pyproject\n  Downloading flake8_pyproject-1.2.4-py3-none-any.whl.metadata (3.1 kB)\nCollecting pyright>=1.1.411\n  Downloading pyright-1.1.414-py3-none-any.whl.metadata (6.9 kB)\nCollecting ty>=0.0.37\n  Downloading ty-1.5.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (7.0 kB)\nRequirement already satisfied: tabulate>=0.10.0 in /envproof/venv/lib/python3.12/site-packages (0.10.0)\nCollecting mypy-extensions>=0.4.3 (from black>=26.3.1)\n  Downloading mypy_extensions-1.2.0-py3-none-any.whl.metadata (1.1 kB)\nCollecting packaging>=22.0 (from black>=26.3.1)\n  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)\nCollecting pathspec>=1.0.0 (from black>=26.3.1)\n  Downloading pathspec-1.1.1-py3-none-any.whl.metadata (14 kB)\nCollecting platformdirs>=2 (from black>=26.3.1)\n  Downloading platformdirs-4.16.0-py3-none-any.whl.metadata (5.7 kB)\nCollecting pytokens~=0.4.0 (from black>=26.3.1)\n  Downloading pytokens-0.4.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)\nCollecting sortedcontainers<3.0.0,>=2.1.0 (from hypothesis)\n  Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata (10 kB)\nCollecting iniconfig>=2 (from pytest)\n  Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)\nRequirement already satisfied: pluggy<2,>=1.6 in /envproof/venv/lib/python3.12/site-packages (from pytest) (1.7.0)\nCollecting pygments>=2.15 (from pytest)\n  Downloading pygments-2.21.1-py3-none-any.whl.metadata (2.5 kB)\nCollecting typing_extensions>=4.6.0 (from mypy)\n  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)\nCollecting librt>=0.17.0 (from mypy)\n  Downloading librt-0.17.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (1.3 kB)\nCollecting ast-serialize<1.0.0,>=0.13.1 (from mypy)\n  Downloading ast_serialize-0.13.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (1.4 kB)\nCollecting mccabe<0.8.0,>=0.7.0 (from flake8)\n  Downloading mccabe-0.7.0-py2.py3-none-any.whl.metadata (5.0 kB)\nCollecting pycodestyle<2.16.0,>=2.15.0 (from flake8)\n  Downloading pycodestyle-2.15.0-py2.py3-none-any.whl.metadata (4.5 kB)\nCollecting pyflakes<4.2.0,>=4.1.0 (from flake8)\n  Downloading pyflakes-4.1.0-py2.py3-none-any.whl.metadata (3.7 kB)\nCollecting nodeenv>=1.6.0 (from pyright>=1.1.411)\n  Downloading nodeenv-1.12.0-py3-none-any.whl.metadata (49 kB)\nDownloading black-26.12.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (2.1 MB)\nDownloading pytokens-0.4.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (269 kB)\nDownloading cogapp-3.6.1-py3-none-any.whl (32 kB)\nDownloading hypothesis-6.179.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)\nDownloading sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)\nDownloading pytest-9.2.0-py3-none-any.whl (411 kB)\nDownloading data_science_types-0.2.23-py3-none-any.whl (42 kB)\nDownloading mypy-2.5.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (15.4 MB)\nDownloading ast_serialize-0.13.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.3 MB)\nDownloading types_click-7.1.8-py3-none-any.whl (12 kB)\nDownloading types_pluggy-1.2.0.20240106-py3-none-any.whl (5.5 kB)\nDownloading types_python_dateutil-2.9.0.20261223-py3-none-any.whl (18 kB)\nDownloading types_tabulate-0.10.0.20261223-py3-none-any.whl (8.3 kB)\nDownloading flake8-7.5.0-py2.py3-none-any.whl (57 kB)\nDownloading mccabe-0.7.0-py2.py3-none-any.whl (7.3 kB)\nDownloading pycodestyle-2.15.0-py2.py3-none-any.whl (31 kB)\nDownloading pyflakes-4.1.0-py2.py3-none-any.whl (66 kB)\nDownloading flake8_pyproject-1.2.4-py3-none-any.whl (5.7 kB)\nDownloading pyright-1.1.414-py3-none-any.whl (6.2 MB)\nDownloading ty-1.5.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (17.7 MB)\nDownloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)\nDownloading librt-0.17.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (623 kB)\nDownloading mypy_extensions-1.2.0-py3-none-any.whl (5.1 kB)\nDownloading nodeenv-1.12.0-py3-none-any.whl (39 kB)\nDownloading packaging-26.4-py3-none-any.whl (140 kB)\nDownloading pathspec-1.1.1-py3-none-any.whl (57 kB)\nDownloading platformdirs-4.16.0-py3-none-any.whl (95 kB)\nDownloading pygments-2.21.1-py3-none-any.whl (1.3 MB)\nDownloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)\nInstalling collected packages: types-click, sortedcontainers, typing_extensions, types-tabulate, types-python-dateutil, types-pluggy, ty, pytokens, pygments, pyflakes, pycodestyle, platformdirs, pathspec, packaging, nodeenv, mypy-extensions, mccabe, iniconfig, hypothesis, data-science-types, cogapp, ast-serialize, pytest, pyright, librt, flake8, black, mypy, flake8-pyproject\nSuccessfully installed ast-serialize-0.13.1 black-26.12.0 cogapp-3.6.1 data-science-types-0.2.23 flake8-7.5.0 flake8-pyproject-1.2.4 hypothesis-6.179.0 iniconfig-2.3.1 librt-0.17.0 mccabe-0.7.0 mypy-2.5.0 mypy-extensions-1.2.0 nodeenv-1.12.0 packaging-26.4 pathspec-1.1.1 platformdirs-4.16.0 pycodestyle-2.15.0 pyflakes-4.1.0 pygments-2.21.1 pyright-1.1.414 pytest-9.2.0 pytokens-0.4.1 sortedcontainers-2.4.0 ty-1.5.0 types-click-7.1.8 types-pluggy-1.2.0.20240106 types-python-dateutil-2.9.0.20261223 types-tabulate-0.10.0.20261223 typing_extensions-4.16.0\n"
+  },
+  {
+   "unit": "python:.",
+   "name": "test",
+   "command": "python -m pytest",
+   "exit_code": 0,
+   "duration_seconds": 36.94,
+   "timed_out": false,
+   "network": false,
+   "output_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0\nrootdir: /envproof/work\nconfigfile: pyproject.toml\nplugins: platformdirs-4.16.0, hypothesis-6.179.0\ncollected 1781 items\n\ntests/test_analyze.py ....                                               [  0%]\ntests/test_analyze_tables.py .........................                   [  1%]\ntests/test_atomic.py .............................                       [  3%]\ntests/test_attach.py .                                                   [  3%]\ntests/test_cli.py ...................................................... [  6%]\n........................................................................ [ 10%]\n........................................................................ [ 14%]\n....sss...........                                                       [ 15%]\ntests/test_cli_bulk.py ....                                              [ 15%]\ntests/test_cli_convert.py .............................................. [ 18%]\n.                                                                        [ 18%]\ntests/test_cli_insert.py ............................................... [ 20%]\n......................                                                   [ 22%]\ntests/test_cli_memory.py ..............................                  [ 23%]\ntests/test_cli_migrate.py ................                               [ 24%]\ntests/test_cli_record.py ............................................... [ 27%]\n................................                                         [ 29%]\ntests/test_column_affinity.py .......................................... [ 31%]\n................                                                         [ 32%]\ntests/test_column_casing.py ............................                 [ 34%]\ntests/test_constructor.py ..............                                 [ 34%]\ntests/test_conversions.py ..........................                     [ 36%]\ntests/test_convert.py .................                                  [ 37%]\ntests/test_create.py ................................................... [ 40%]\n........................................................................ [ 44%]\n...............s........................................................ [ 48%]\n.......................s                                                 [ 49%]\ntests/test_create_table_parser.py ...............................        [ 51%]\ntests/test_create_view.py ......                                         [ 51%]\ntests/test_default_value.py ..................                           [ 52%]\ntests/test_delete.py ......                                              [ 52%]\ntests/test_docs.py ..................................................... [ 55%]\n.................................................                        [ 58%]\ntests/test_duplicate.py ..                                               [ 58%]\ntests/test_enable_counts.py .......                                      [ 59%]\ntests/test_extract.py .................                                  [ 60%]\ntests/test_extracts.py ........                                          [ 60%]\ntests/test_foreign_keys.py ............................................. [ 63%]\n.                                                                        [ 63%]\ntests/test_fts.py ...................................................... [ 66%]\n..........                                                               [ 66%]\ntests/test_get.py ......                                                 [ 67%]\ntests/test_gis.py ssssssssssss                                           [ 67%]\ntests/test_hypothesis.py ....                                            [ 67%]\ntests/test_insert_files.py .........                                     [ 68%]\ntests/test_introspect.py ............................................... [ 71%]\n.............                                                            [ 71%]\ntests/test_list_mode.py ...............                                  [ 72%]\ntests/test_lookup.py ..........                                          [ 73%]\ntests/test_m2m.py ...........                                            [ 73%]\ntests/test_migrations.py ...............                                 [ 74%]\ntests/test_migrations_dry_run.py ...........................             [ 76%]\ntests/test_migrations_file.py ..........................                 [ 77%]\ntests/test_mutator_transactions.py .....................                 [ 78%]\ntests/test_plugins.py ....                                               [ 79%]\ntests/test_query.py ...................................................  [ 81%]\ntests/test_recipes.py ..................                                 [ 82%]\ntests/test_recreate.py ......                                            [ 83%]\ntests/test_register_function.py ......                                   [ 83%]\ntests/test_rows.py ......................                                [ 84%]\ntests/test_rows_from_file.py ........................................... [ 87%]\n....                                                                     [ 87%]\ntests/test_sniff.py ....                                                 [ 87%]\ntests/test_suggest_column_types.py ................                      [ 88%]\ntests/test_tracer.py ..                                                  [ 88%]\ntests/test_transform.py ................................................ [ 91%]\n...................................................................      [ 95%]\ntests/test_update.py ...................                                 [ 96%]\ntests/test_upsert.py .........................................           [ 98%]\ntests/test_utils.py ...................                                  [ 99%]\ntests/test_wal.py ......                                                 [100%]\n\n=============================== warnings summary ===============================\ntests/test_cli.py::test_create_table[args0-CREATE TABLE \"t\" (\\n   \"name\" TEXT,\\n   \"age\" INTEGER\\n)]\ntests/test_cli.py::test_create_table[args1-schema1]\ntests/test_cli.py::test_create_table[args2-CREATE TABLE \"t\" (\\n   \"name\" TEXT NOT NULL\\n)]\ntests/test_cli.py::test_create_table[args3-CREATE TABLE \"t\" (\\n   \"age\" INTEGER DEFAULT '3'\\n)]\ntests/test_cli.py::test_create_table[args4-CREATE TABLE \"t\" (\\n   \"category\" TEXT,\\n   \"name\" TEXT,\\n   PRIMARY KEY (\"category\", \"name\")\\n)]\n  /envproof/work/tests/test_cli.py:1417: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.\n    with runner.isolated_filesystem():\n\ntests/test_cli.py::test_create_table_foreign_key\n  /envproof/work/tests/test_cli.py:1453: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.\n    with runner.isolated_filesystem():\n\ntests/test_cli.py::test_create_table_error_if_table_exists\n  /envproof/work/tests/test_cli.py:1477: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.\n    with runner.isolated_filesystem():\n\ntests/test_cli.py::test_create_table_ignore\n  /envproof/work/tests/test_cli.py:1492: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.\n    with runner.isolated_filesystem():\n\ntests/test_cli.py::test_create_table_replace\n  /envproof/work/tests/test_cli.py:1504: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.\n    with runner.isolated_filesystem():\n\ntests/test_cli.py::test_create_view\n  /envproof/work/tests/test_cli.py:1516: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.\n    with runner.isolated_filesystem():\n\ntests/test_cli.py::test_create_view_error_if_view_exists\n  /envproof/work/tests/test_cli.py:1530: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.\n    with runner.isolated_filesystem():\n\ntests/test_cli.py::test_create_view_ignore\n  /envproof/work/tests/test_cli.py:1545: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.\n    with runner.isolated_filesystem():\n\ntests/test_cli.py::test_create_view_replace\n  /envproof/work/tests/test_cli.py:1567: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.\n    with runner.isolated_filesystem():\n\ntests/test_cli.py::test_drop_table\n  /envproof/work/tests/test_cli.py:1589: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.\n    with runner.isolated_filesystem():\n\ntests/test_cli.py::test_drop_table_error\n  /envproof/work/tests/test_cli.py:1607: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.\n    with runner.isolated_filesystem():\n\ntests/test_cli.py::test_drop_table_on_view_errors\n  /envproof/work/tests/test_cli.py:1630: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.\n    with runner.isolated_filesystem():\n\ntests/test_cli.py::test_drop_view\n  /envproof/work/tests/test_cli.py:1648: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.\n    with runner.isolated_filesystem():\n\ntests/test_cli.py::test_drop_view_on_table_errors\n  /envproof/work/tests/test_cli.py:1666: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.\n    with runner.isolated_filesystem():\n\ntests/test_cli.py::test_drop_view_error\n  /envproof/work/tests/test_cli.py:1683: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.\n    with runner.isolated_filesystem():\n\ntests/test_cli.py::test_enable_wal\n  /envproof/work/tests/test_cli.py:1707: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.\n    with runner.isolated_filesystem():\n\ntests/test_cli.py::test_disable_wal\n  /envproof/work/tests/test_cli.py:1722: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.\n    with runner.isolated_filesystem():\n\ntests/test_cli.py::test_create_table_strict[False]\ntests/test_cli.py::test_create_table_strict[True]\n  /envproof/work/tests/test_cli.py:2896: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.\n    with runner.isolated_filesystem():\n\ntests/test_cli.py::test_create_table_strict_any\n  /envproof/work/tests/test_cli.py:2911: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.\n    with runner.isolated_filesystem():\n\ntests/test_insert_files.py::test_insert_files[pk_args0-expected_pks0-False]\ntests/test_insert_files.py::test_insert_files[pk_args0-expected_pks0-True]\ntests/test_insert_files.py::test_insert_files[pk_args1-expected_pks1-False]\ntests/test_insert_files.py::test_insert_files[pk_args1-expected_pks1-True]\n  /envproof/work/tests/test_insert_files.py:21: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.\n    with runner.isolated_filesystem():\n\ntests/test_insert_files.py::test_insert_files_stdin[False-None-hello world-hello world]\ntests/test_insert_files.py::test_insert_files_stdin[True-None-hello world-hello world]\ntests/test_insert_files.py::test_insert_files_stdin[False-None-S\\xe3o Paulo-S\\xe3o Paulo]\ntests/test_insert_files.py::test_insert_files_stdin[True-latin-1-S\\xe3o Paulo-S\\xe3o Paulo]\n  /envproof/work/tests/test_insert_files.py:131: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.\n    with runner.isolated_filesystem():\n\ntests/test_insert_files.py::test_insert_files_bad_text_encoding_error\n  /envproof/work/tests/test_insert_files.py:160: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.\n    with runner.isolated_filesystem():\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================ 1764 passed, 17 skipped, 33 warnings in 33.87s ================\n"
+  }
+ ],
+ "notes": [],
+ "started_at": "2027-01-01T11:54:07.919853Z",
+ "duration_seconds": 138.36
+}

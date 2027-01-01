@@ -1,0 +1,46 @@
+name: ENVPROOF
+description: Checks that a repository installs and passes its tests from a clean environment.
+inputs:
+  path:
+    description: Project to check
+    default: .
+  fail-on-inconclusive:
+    description: Fail the job when nothing could be proven either way
+    default: "false"
+  report:
+    description: Where to write the HTML report
+    default: envproof-report.html
+outputs:
+  verdict:
+    description: verified, failed or inconclusive
+    value: ${{ steps.check.outputs.verdict }}
+runs:
+  using: composite
+  steps:
+    # A virtual environment, so that the checked project's own Python setup stays as it was.
+    - name: Install ENVPROOF
+      shell: bash
+      run: |
+        python3 -m venv "$RUNNER_TEMP/envproof"
+        "$RUNNER_TEMP/envproof/bin/pip" install --quiet "$GITHUB_ACTION_PATH"
+    - name: Check
+      id: check
+      shell: bash
+      env:
+        PROJECT: ${{ inputs.path }}
+        REPORT: ${{ inputs.report }}
+        STRICT: ${{ inputs.fail-on-inconclusive }}
+      run: |
+        code=0
+        "$RUNNER_TEMP/envproof/bin/envproof" check "$PROJECT" --format markdown --output "$REPORT" >> "$GITHUB_STEP_SUMMARY" || code=$?
+        case $code in
+          0) verdict=verified ;;
+          1) verdict=failed ;;
+          2) verdict=inconclusive ;;
+          *) echo "::error::ENVPROOF could not run"; exit "$code" ;;
+        esac
+        echo "verdict=$verdict" >> "$GITHUB_OUTPUT"
+        if [ "$verdict" = failed ] || { [ "$verdict" = inconclusive ] && [ "$STRICT" = true ]; }; then
+          echo "::error::ENVPROOF: $verdict. See the job summary."
+          exit 1
+        fi

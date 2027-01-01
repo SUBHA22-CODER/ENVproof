@@ -1,0 +1,139 @@
+{
+ "schema_version": 1,
+ "tool_version": "0.1.0",
+ "project": "fastify/fastify",
+ "commit": "87b14fe8c2320ec9cbb3c1c3e09a62f07640916f",
+ "verdict": "verified",
+ "verdict_reason": "It installs and passes its tests from a clean state.",
+ "score": 100,
+ "deductions": [],
+ "checks": [
+  {
+   "id": "checkout",
+   "title": "Clean checkout",
+   "status": "passed",
+   "detail": "403 files"
+  },
+  {
+   "id": "install",
+   "title": "Fresh install",
+   "status": "passed",
+   "detail": "Node"
+  },
+  {
+   "id": "dependencies",
+   "title": "Dependencies declared",
+   "status": "passed",
+   "detail": "No gap found"
+  },
+  {
+   "id": "lockfile",
+   "title": "Lockfile",
+   "status": "not_verified",
+   "detail": "No lockfile"
+  },
+  {
+   "id": "environment",
+   "title": "Environment variables",
+   "status": "passed",
+   "detail": "No gap found"
+  },
+  {
+   "id": "machine",
+   "title": "No machine-specific needs",
+   "status": "passed",
+   "detail": "No gap found"
+  },
+  {
+   "id": "tests",
+   "title": "Tests",
+   "status": "passed",
+   "detail": "Node"
+  }
+ ],
+ "findings": [
+  {
+   "code": "lockfile-missing",
+   "subject": "package.json",
+   "title": "No lockfile, so installs change over time",
+   "severity": "info",
+   "confidence": "confirmed",
+   "unit": "node:.",
+   "evidence": [
+    {
+     "layer": "declared",
+     "detail": "50 dependencies, none locked",
+     "file": null,
+     "line": null
+    }
+   ],
+   "fix": {
+    "summary": "Commit a lockfile.",
+    "file": null,
+    "snippet": "npm install --package-lock-only",
+    "status": "suggested"
+   },
+   "suppressed": false
+  },
+  {
+   "code": "runtime-version-undeclared",
+   "subject": "node",
+   "title": "The Node version is not declared",
+   "severity": "info",
+   "confidence": "confirmed",
+   "unit": "node:.",
+   "evidence": [
+    {
+     "layer": "declared",
+     "detail": "Checked with node:24-slim",
+     "file": null,
+     "line": null
+    }
+   ],
+   "fix": {
+    "summary": "State the version you support.",
+    "file": "package.json",
+    "snippet": "\"engines\": { \"node\": \">=22\" }",
+    "status": "suggested"
+   },
+   "suppressed": false
+  }
+ ],
+ "units": [
+  {
+   "id": "node:.",
+   "ecosystem": "node",
+   "directory": ".",
+   "image": "node:24-slim",
+   "image_digest": "node@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202",
+   "declared": 50,
+   "observed": 38,
+   "installed": 559
+  }
+ ],
+ "phases": [
+  {
+   "unit": "node:.",
+   "name": "install",
+   "command": "npm install",
+   "exit_code": 0,
+   "duration_seconds": 87.03,
+   "timed_out": false,
+   "network": true,
+   "output_tail": "npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated glob@13.0.7: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.\n\nadded 663 packages in 1m\n"
+  },
+  {
+   "unit": "node:.",
+   "name": "test",
+   "command": "npm run test",
+   "exit_code": 0,
+   "duration_seconds": 225.45,
+   "timed_out": false,
+   "network": false,
+   "output_tail": "viously direct log lines\n  ✔ onRequestAbortError (0.56163ms)\n  ✔ replyAlreadySent (0.408685ms)\n  ✔ headersAlreadySent (0.469727ms)\n  ✔ replyThenRejection (0.300663ms)\n  ✔ streamHeadersAlreadySent (0.283297ms)\n  ✔ streamPayloadNotClosable (0.241786ms)\n  ✔ trailerError (0.314581ms)\n  ✔ notFoundInNotFoundHandler (0.259559ms)\n  ✔ promiseRejectedAfterSent (0.301354ms)\n  ✔ headStreamError (0.531205ms)\n  ✔ fourOhFourFallback (0.609018ms)\n  ✔ onListenHookError (0.401226ms)\n  ✔ clientError (0.325275ms)\n  ✔ serverListening (0.660151ms)\n✔ LogController default output is unchanged for previously direct log lines (10.178894ms)\n✔ LogController is exported from fastify (0.263492ms)\n✔ The serializer prevent fails if the request socket is undefined (0.358247ms)\n✔ Fastify.initialConfig is an object (274.589373ms)\n✔ without options passed to Fastify, initialConfig should expose default values (6.200173ms)\n✔ Fastify.initialConfig should expose all options (13.039183ms)\n✔ Should throw if you try to modify Fastify.initialConfig (2.725835ms)\n✔ We must avoid shallow freezing and ensure that the whole object is freezed (26.408365ms)\n✔ https value check (11.485663ms)\n✔ Return an error if options do not match the validation schema (1.482902ms)\n✔ Original options must not be frozen (3.211446ms)\n✔ Original options must not be altered (test deep cloning) (8.261363ms)\n✔ Should not have issues when passing stream options to Pino.js (129.179793ms)\n✔ deepFreezeObject() should not throw on TypedArray (2.3797ms)\n✔ pluginTimeout should be parsed correctly (3.189121ms)\n✔ Should not mutate the options object outside Fastify (1.5013ms)\n✔ hooks should have 4 array with the registered hooks (5.957972ms)\n✔ hooks.add should add a hook to the given hook (0.865886ms)\n✔ hooks should throw on unexisting handler (1.190388ms)\n✔ should throw on wrong parameters (1.686679ms)\n✔ Integration test: internal function _addHook should be turned into app.ready() rejection (298.886148ms)\n✔ hookRunner - Basic (5.871413ms)\n✔ hookRunner - In case of error should skip to done (5.027965ms)\n✔ hookRunner - Should handle throw (0.674698ms)\n✔ hookRunner - Should handle promises (0.975423ms)\n✔ hookRunner - In case of error should skip to done (with promises) (0.67691ms)\n✔ hookRunner - Be able to exit before its natural end (0.5257ms)\n✔ hookRunner - Promises that resolve to a value do not change the state (0.489978ms)\n✔ onSendHookRunner - Basic (1.508729ms)\n✔ onSendHookRunner - Can change the payload (1.787267ms)\n✔ onSendHookRunner - In case of error should skip to done (2.753889ms)\n✔ onSendHookRunner - Should handle promises (1.31402ms)\n✔ onSendHookRunner - In case of error should skip to done (with promises) (0.949369ms)\n✔ onSendHookRunner - Be able to exit before its natural end (0.465478ms)\n✔ handleRequest function - sent reply (5.266607ms)\n✔ handleRequest function - invoke with error (0.656411ms)\n✔ handler function - invalid schema (96.155438ms)\n✔ handler function - reply (2.241569ms)\n✔ handler function - preValidationCallback with finished response (0.675406ms)\n✔ request should be defined in onSend Hook on post request with content type application/json (477.734417ms)\n✔ request should be defined in onSend Hook on post request with content type application/x-www-form-urlencoded (51.85005ms)\n✔ request should be defined in onSend Hook on options request with content type application/x-www-form-urlencoded (81.366579ms)\n✔ request should respond with an error if an unserialized payload is sent inside an async handler (30.373568ms)\n✔ should expose 96 errors (7.988599ms)\n✔ ensure name and codes of Errors are identical (3.164974ms)\n✔ FST_ERR_NOT_FOUND (1.005112ms)\n✔ FST_ERR_OPTIONS_NOT_OBJ (1.977799ms)\n✔ FST_ERR_QSP_NOT_FN (1.356826ms)\n✔ FST_ERR_SCHEMA_CONTROLLER_BUCKET_OPT_NOT_FN (1.401399ms)\n✔ FST_ERR_SCHEMA_ERROR_FORMATTER_NOT_FN (0.863665ms)\n✔ FST_ERR_AJV_CUSTOM_OPTIONS_OPT_NOT_OBJ (0.635243ms)\n✔ FST_ERR_AJV_CUSTOM_OPTIONS_OPT_NOT_ARR (0.989324ms)\n✔ FST_ERR_AJV_OPT_REMOVED (4.250443ms)\n✔ FST_ERR_SERIALIZER_OPTS_REMOVED (0.559215ms)\n✔ FST_ERR_CTP_ALREADY_PRESENT (0.84452ms)\n✔ FST_ERR_CTP_INVALID_TYPE (0.380443ms)\n✔ FST_ERR_CTP_EMPTY_TYPE (0.396847ms)\n✔ FST_ERR_CTP_INVALID_HANDLER (1.70502ms)\n✔ FST_ERR_CTP_INVALID_PARSE_TYPE (2.346292ms)\n✔ FST_ERR_CTP_BODY_TOO_LARGE (0.648899ms)\n✔ FST_ERR_CTP_INVALID_MEDIA_TYPE (0.712248ms)\n✔ FST_ERR_CTP_INVALID_CONTENT_LENGTH (0.65722ms)\n✔ FST_ERR_CTP_EMPTY_JSON_BODY (0.482378ms)\n✔ FST_ERR_CTP_INVALID_JSON_BODY (0.483064ms)\n✔ FST_ERR_CTP_INSTANCE_ALREADY_STARTED (0.478843ms)\n✔ FST_ERR_DEC_ALREADY_PRESENT (0.498518ms)\n✔ FST_ERR_DEC_DEPENDENCY_INVALID_TYPE (0.398913ms)\n✔ FST_ERR_DEC_MISSING_DEPENDENCY (0.534138ms)\n✔ FST_ERR_DEC_AFTER_START (0.341799ms)\n✔ FST_ERR_DEC_REFERENCE_TYPE (0.337658ms)\n✔ FST_ERR_DEC_UNDECLARED (0.649008ms)\n✔ FST_ERR_HOOK_INVALID_TYPE (1.149441ms)\n✔ FST_ERR_HOOK_INVALID_HANDLER (1.015715ms)\n✔ FST_ERR_HOOK_INVALID_ASYNC_HANDLER (0.420953ms)\n✔ FST_ERR_HOOK_NOT_SUPPORTED (0.750794ms)\n✔ FST_ERR_MISSING_MIDDLEWARE (1.125159ms)\n✔ FST_ERR_HOOK_TIMEOUT (1.276291ms)\n✔ FST_ERR_LOG_INVALID_DESTINATION (0.382124ms)\n✔ FST_ERR_LOG_INVALID_LOGGER (0.272822ms)\n✔ FST_ERR_LOG_INVALID_LOGGER_INSTANCE (0.3073ms)\n✔ FST_ERR_LOG_INVALID_LOGGER_CONFIG (0.277818ms)\n✔ FST_ERR_LOG_LOGGER_AND_LOGGER_INSTANCE_PROVIDED (0.270579ms)\n✔ FST_ERR_REP_INVALID_PAYLOAD_TYPE (2.211861ms)\n✔ FST_ERR_REP_RESPONSE_BODY_CONSUMED (0.820965ms)\n✔ FST_ERR_REP_READABLE_STREAM_LOCKED (0.75025ms)\n✔ FST_ERR_REP_ALREADY_SENT (0.548666ms)\n✔ FST_ERR_REP_SENT_VALUE (0.725419ms)\n✔ FST_ERR_SEND_INSIDE_ONERR (0.672893ms)\n✔ FST_ERR_SEND_UNDEFINED_ERR (0.495253ms)\n✔ FST_ERR_BAD_STATUS_CODE (0.596244ms)\n✔ FST_ERR_BAD_TRAILER_NAME (1.557592ms)\n✔ FST_ERR_BAD_TRAILER_VALUE (3.878255ms)\n✔ FST_ERR_FAILED_ERROR_SERIALIZATION (1.369875ms)\n✔ FST_ERR_MISSING_SERIALIZATION_FN (0.490709ms)\n✔ FST_ERR_MISSING_CONTENTTYPE_SERIALIZATION_FN (0.260233ms)\n✔ FST_ERR_REQ_INVALID_VALIDATION_INVOCATION (0.292326ms)\n✔ FST_ERR_SCH_MISSING_ID (0.219958ms)\n✔ FST_ERR_SCH_ALREADY_PRESENT (0.209477ms)\n✔ FST_ERR_SCH_CONTENT_MISSING_SCHEMA (0.228802ms)\n✔ FST_ERR_SCH_DUPLICATE (0.198822ms)\n✔ FST_ERR_SCH_VALIDATION_BUILD (0.321017ms)\n✔ FST_ERR_SCH_SERIALIZATION_BUILD (0.244182ms)\n✔ FST_ERR_SCH_RESPONSE_SCHEMA_NOT_NESTED_2XX (0.340898ms)\n✔ FST_ERR_INIT_OPTS_INVALID (0.22927ms)\n✔ FST_ERR_FORCE_CLOSE_CONNECTIONS_IDLE_NOT_AVAILABLE (0.216978ms)\n✔ FST_ERR_DUPLICATED_ROUTE (0.314983ms)\n✔ FST_ERR_BAD_URL (0.246651ms)\n✔ FST_ERR_MAX_PARAM_LENGTH (0.304764ms)\n✔ FST_ERR_ASYNC_CONSTRAINT (0.210804ms)\n✔ FST_ERR_INVALID_URL (0.211427ms)\n✔ FST_ERR_ROUTE_OPTIONS_NOT_OBJ (0.253561ms)\n✔ FST_ERR_ROUTE_DUPLICATED_HANDLER (1.930895ms)\n✔ FST_ERR_ROUTE_HANDLER_NOT_FN (1.078973ms)\n✔ FST_ERR_ROUTE_MISSING_HANDLER (2.736312ms)\n✔ FST_ERR_ROUTE_METHOD_INVALID (0.479878ms)\n✔ FST_ERR_ROUTE_METHOD_ALREADY_SUPPORTED (0.298156ms)\n✔ FST_ERR_ROUTE_METHOD_NOT_SUPPORTED (0.776861ms)\n✔ FST_ERR_ROUTE_LOG_LEVEL_INVALID (0.987336ms)\n✔ FST_ERR_ROUTE_BODY_VALIDATION_SCHEMA_NOT_SUPPORTED (0.672151ms)\n✔ FST_ERR_ROUTE_BODY_LIMIT_OPTION_NOT_INT (0.281447ms)\n✔ FST_ERR_ROUTE_BODY_LIMIT_OPTION_NOT_INT (0.28819ms)\n✔ FST_ERR_ROUTE_REWRITE_NOT_STR (0.445867ms)\n✔ FST_ERR_ROUTE_MISSING_CONTENT_TYPE (1.300825ms)\n✔ FST_ERR_REOPENED_CLOSE_SERVER (0.310925ms)\n✔ FST_ERR_REOPENED_SERVER (0.275139ms)\n✔ FST_ERR_INSTANCE_ALREADY_STARTED (0.247284ms)\n✔ FST_ERR_PLUGIN_VERSION_MISMATCH (0.406198ms)\n✔ FST_ERR_PLUGIN_NOT_PRESENT_IN_INSTANCE (0.393469ms)\n✔ FST_ERR_PLUGIN_INVALID_ASYNC_HANDLER (0.315277ms)\n✔ FST_ERR_PLUGIN_DEPENDENCY_NOT_REGISTERED (0.300394ms)\n✔ FST_ERR_PLUGIN_CALLBACK_NOT_FN (0.411836ms)\n✔ FST_ERR_PLUGIN_NOT_VALID (0.421015ms)\n✔ FST_ERR_ROOT_PLG_BOOTED (0.382371ms)\n✔ FST_ERR_PARENT_PLUGIN_BOOTED (0.301373ms)\n✔ FST_ERR_PLUGIN_TIMEOUT (0.257089ms)\n✔ FST_ERR_VALIDATION (0.451833ms)\n✔ FST_ERR_LISTEN_OPTIONS_INVALID (0.269695ms)\n✔ FST_ERR_ERROR_HANDLER_NOT_FN (0.265341ms)\n✔ Ensure that all errors are in Errors.md TOC (4.956198ms)\n✔ Ensure that non-existing errors are not in Errors.md TOC (2.653246ms)\n✔ Ensure that all errors are in Errors.md documented (4.235832ms)\n✔ Ensure that non-existing errors are not in Errors.md documented (4.083242ms)\n✔ Ensure that all errors are in errors.d.ts (1.658357ms)\n✔ Ensure that non-existing errors are not in errors.d.ts (1.126176ms)\n✔ decorate should add the given method to its instance (6.786804ms)\n✔ decorate is chainable (0.826119ms)\n✔ checkExistence should check if a property is part of the given instance (0.561159ms)\n✔ checkExistence should find the instance if not given (0.531182ms)\n✔ checkExistence should check the prototype as well (0.964313ms)\n✔ checkDependencies should throw if a dependency is not present (1.169424ms)\n✔ decorate should internally call checkDependencies (0.607732ms)\n✔ decorate should recognize getter/setter objects (0.743533ms)\n▶ context\n  ✔ Should not contain undefined as key prop (341.227795ms)\n✔ context (345.827747ms)\n✔ route contexts share the same shape whatever schemas they declare (289.625862ms)\n✔ rawBody function (12.166812ms)\n✔ Should support Webpack and faux modules (34.463404ms)\n✔ fastify.all should add all the methods to the same url (307.449083ms)\n▶ https\n  ✔ https get request (125.291576ms)\n  ✔ https get request without trust proxy - protocol (50.131865ms)\n✔ https (478.783409ms)\n▶ https - headers\n  ✔ https get request (26.227398ms)\n  ✔ https get request - test port fall back (21.830655ms)\n✔ https - headers (99.196726ms)\n✔ Should support a custom https server (323.338309ms)\n▶ http2 unknown http method\n  ✔ http UNKNOWN_METHOD request (48.560007ms)\n✔ http2 unknown http method (259.873953ms)\n▶ secure\n  ✔ https get request (53.365164ms)\n  ✔ https get request without trust proxy - protocol (38.131497ms)\n  ✔ https get request - test hostname and port (18.176755ms)\n✔ secure (358.446688ms)\n▶ secure with fallback\n  ✔ https get error (68.016584ms)\n  ✔ https post (30.407364ms)\n  ✔ https get request (20.607627ms)\n  ✔ http1 get request (62.883871ms)\n  ✔ http1 get error (24.780198ms)\n✔ secure with fallback (446.313235ms)\n✔ http2 does not forward HTTP/1 connection headers from a Response (348.167377ms)\n▶ http2 plain test\n  ✔ http get request (36.698987ms)\n  ✔ http host (11.914168ms)\n  ✔ http hostname and port (7.755672ms)\n✔ http2 plain test (267.49278ms)\n✔ http2 response trailers do not use transfer-encoding (41.306255ms)\n✔ http2 corrects the content length of a multibyte string before chunking (28.774738ms)\n▶ http2 large non-stream replies are sent completely\n  ✔ buffer (26.751469ms)\n  ✔ string (23.833499ms)\n✔ http2 large non-stream replies are sent completely (52.668848ms)\n✔ http2 large buffer replies can be cancelled without rejecting the next stream (269.326169ms)\n▶ http2 HEAD test\n  ✔ http HEAD request (33.855958ms)\n✔ http2 HEAD test (273.194369ms)\n▶ A route supports host constraints under http2 protocol and secure connection\n  ✔ https get request - no constrain (73.231566ms)\n  ✔ https get request - constrain (26.218586ms)\n  ✔ https get request - constrain - not found (21.25799ms)\n  ✔ https get request - constrain - verify hostname and port from request (24.505862ms)\n✔ A route supports host constraints under http2 protocol and secure connection (509.418413ms)\n﹣ http/2 request while fastify closing Node <24 (1.740307ms) # SKIP\n✔ http/2 request while fastify closing Node >=24 (334.810676ms)\n﹣ http/2 request while fastify closing - return503OnClosing: false (1.108116ms) # SKIP\n✔ http/2 closes successfully with async await (16.008279ms)\n✔ https/2 closes successfully with async await (34.525654ms)\n✔ http/2 server side session emits a timeout event (147.343815ms)\n✔ http/2 sessions closed after closing server (15.658194ms)\n✔ http/2 sessions should be closed when setting forceClosedConnections to true (24.078961ms)\n✔ http/2 sessions should be removed from server[kHttp2ServerSessions] Set on goaway (20.657204ms)\n✔ http/2 sessions should be removed from server[kHttp2ServerSessions] Set on frameError (12.528128ms)\n✔ http/2 sessions should not be removed from server[kHttp2ServerSessions] from Set if stream id passed on frameError (13.731054ms)\n✔ destroys a stream payload sent after the http2 stream was reset (243.48327ms)\n✔ logs an error the released payload emits instead of crashing (20.163418ms)\n✔ cancels a web stream payload sent after the http2 stream was reset (42.194795ms)\n✔ can be created - unlock (6.456372ms)\n▶ unlock test\n  ✔ request - unlock (98.609724ms)\n✔ unlock test (142.390716ms)\n✔ shorthand - trace (6.876642ms)\n✔ search (9.093803ms)\n✔ search, params schema (1.897312ms)\n✔ search, querystring schema (1.160567ms)\n✔ search, body schema (0.873888ms)\n▶ search test\n  ✔ request - search (110.811516ms)\n  ✔ request search params schema (10.110976ms)\n  ✔ request search params schema error (9.994956ms)\n  ✔ request search querystring schema (5.803799ms)\n  ✔ request search querystring schema error (4.917732ms)\n  ✔ request search body schema (17.008296ms)\n  ✔ request search body schema error (13.53706ms)\n✔ search test (332.413007ms)\n✔ can be created - report (10.342724ms)\n▶ report test\n  ✔ request - report (90.814915ms)\n  ✔ request with other path - report (19.564697ms)\n  ✔ request with body - report (26.212963ms)\n  ✔ request with body and no content type (415 error) - report (13.907772ms)\n  ✔ request without body - report (12.372714ms)\n✔ report test (213.138497ms)\n✔ shorthand - proppatch (25.829355ms)\n▶ proppatch test\n  ✔ request with body - proppatch (206.904118ms)\n  ✔ request with body and no content type (415 error) - proppatch (67.753792ms)\n  ✔ request without body - proppatch (8.657076ms)\n✔ proppatch test (378.195582ms)\n✔ can be created - propfind (10.473406ms)\n▶ propfind test\n  ✔ request - propfind (124.571181ms)\n  ✔ request with other path - propfind (19.286447ms)\n  ✔ request with body - propfind (19.001111ms)\n  ✔ request with body and no content type (415 error) - propfind (9.012531ms)\n  ✔ request without body - propfind (8.184723ms)\n✔ propfind test (247.004741ms)\n✔ shorthand - move (5.851356ms)\n▶ move test\n  ✔ request - move (90.71647ms)\n✔ move test (129.843201ms)\n✔ can be created - mkcol (8.343787ms)\n▶ mkcol test\n  ✔ request - mkcol (87.316276ms)\n✔ mkcol test (129.922234ms)\n✔ can be created - mkcalendar (11.678152ms)\n▶ mkcalendar test\n  ✔ request - mkcalendar (135.199625ms)\n  ✔ request with other path - mkcalendar (15.57776ms)\n  ✔ request with body - mkcalendar (26.46098ms)\n  ✔ request with body and no content type (415 error) - mkcalendar (17.046142ms)\n  ✔ request without body - mkcalendar (15.339735ms)\n✔ mkcalendar test (262.676329ms)\n✔ can be created - lock (9.606431ms)\n▶ lock test\n  ✔ request with body - lock (134.250052ms)\n  ✔ request with body and no content type (415 error) - lock (19.93452ms)\n  ✔ request without body - lock (11.024449ms)\n✔ lock test (216.850028ms)\n✔ shorthand - head (9.158826ms)\n✔ shorthand - custom head (2.82405ms)\n✔ shorthand - custom head with constraints (2.983079ms)\n✔ shorthand - should not reset a head route (5.081209ms)\n✔ shorthand - should set get and head route in the same api call (3.250347ms)\n✔ shorthand - head params (4.110787ms)\n✔ shorthand - head, querystring schema (0.739635ms)\n✔ missing schema - head (0.880267ms)\n▶ head test\n  ✔ shorthand - request head (176.904346ms)\n  ✔ shorthand - request head params schema (14.604269ms)\n  ✔ shorthand - request head params schema error (20.935482ms)\n  ✔ shorthand - request head querystring schema (11.189734ms)\n  ✔ shorthand - request head querystring schema error (10.74538ms)\n  ✔ shorthand - request head missing schema (8.678705ms)\n  ✔ shorthand - request head custom head (13.307798ms)\n  ✔ shorthand - request head custom head with constraints (7.912341ms)\n  ✔ shorthand - should not reset a head route (11.183435ms)\n  ✔ shorthand - should set get and head route in the same api call (18.334582ms)\n✔ head test (508.925634ms)\n✔ shorthand - get (15.516356ms)\n✔ shorthand - get (return null) (6.652146ms)\n✔ shorthand - get params (2.351062ms)\n✔ shorthand - get, querystring schema (2.731748ms)\n✔ shorthand - get, headers schema (2.021825ms)\n✔ missing schema - get (3.365342ms)\n✔ custom serializer - get (0.960939ms)\n✔ empty response (1.671766ms)\n✔ send a falsy boolean (3.354563ms)\n✔ shorthand - get, set port (2.879725ms)\n▶ get test\n  ✔ shorthand - request get (93.452037ms)\n  ✔ shorthand - request get params schema (15.593828ms)\n  ✔ shorthand - request get params schema error (9.693576ms)\n  ✔ shorthand - request get headers schema (12.694061ms)\n  ✔ shorthand - request get headers schema error (6.304938ms)\n  ✔ shorthand - request get querystring schema (9.187367ms)\n  ✔ shorthand - request get querystring schema error (6.80918ms)\n  ✔ shorthand - request get missing schema (6.073881ms)\n  ✔ shorthand - custom serializer (11.563022ms)\n  ✔ shorthand - empty response (11.340817ms)\n  ✔ shorthand - send a falsy boolean (4.794734ms)\n  ✔ shorthand - send null value (4.842128ms)\n  ✔ shorthand - request get headers - test fall back port (40.475779ms)\n✔ get test (492.624935ms)\n✔ missing method from http client (339.052995ms)\n✔ addHttpMethod increase the supported HTTP methods supported (55.338233ms)\n✔ addHttpMethod adds a new custom method without body (2.962304ms)\n✔ addHttpMethod adds a new custom method with body (37.294833ms)\n✔ addHttpMethod rejects fake http method (2.910347ms)\n✔ addHttpMethod rejects an implicit override of an existing method (3.15866ms)\n✔ addHttpMethod allows an explicit override of an existing method (2.447476ms)\n✔ addHttpMethod can change an existing method body behavior (134.281449ms)\n✔ can be created - copy (138.093763ms)\n✔ named exports support (209.935067ms)\n✔ esm support (207.888024ms)\n✔ errorCodes in ESM (3.072641ms)\n✔ diagnostics channel sync events fire in expected order (316.614083ms)\n✔ diagnostics channel sync events fire in expected order (311.663908ms)\n✔ diagnostics channel sync events fire in expected order (318.961813ms)\n✔ diagnostics_channel when present and subscribers (467.342399ms)\n✔ diagnostics_channel when present and no subscribers (9.827384ms)\n✔ diagnostics channel error event should report correct status code (216.577781ms)\n✔ diagnostics channel error event should report 500 for errors without status (16.948276ms)\n✔ diagnostics channel error event should report correct status with custom error handler (19.056938ms)\n✔ Error.status property support (17.698799ms)\n✔ diagnostics channel error event should report 500 for error with statusCode >= 600 (16.860448ms)\n✔ diagnostics channel events report on errors (312.781002ms)\n✔ diagnostics channel handles an error before calling context handler (4.484997ms)\n✔ diagnostics channel async events fire in expected order (312.92567ms)\n✔ diagnostics channel tracks async operations in async error handlers (306.212074ms)\n✔ diagnostics channel async events fire in expected order (318.461695ms)\n✔ diagnostics channel sync events fire in expected order (319.125453ms)\n✔ should be the same as package.json (4.494786ms)\n✔ check generated code syntax (4584.7487ms)\n﹣ ensure the current error serializer is latest (0.667584ms) # SKIP\nℹ tests 2511\nℹ suites 23\nℹ pass 2488\nℹ fail 0\nℹ cancelled 0\nℹ skipped 23\nℹ todo 0\nℹ duration_ms 154754.835929\n\n> fastify@6.0.0-alpha.7 test:types\n> tstyche\n\n···· TSTyche 7.2.5 at /envproof/work\n\nuses TypeScript 6.0.3 with ./test/types/tsconfig.json\n\npass ./test/types/content-type-parser.tst.ts\npass ./test/types/decorate-request-reply.tst.ts\npass ./test/types/errors.tst.ts\npass ./test/types/fastify.tst.ts\npass ./test/types/hooks.tst.ts\npass ./test/types/instance.tst.ts\npass ./test/types/logger.tst.ts\npass ./test/types/plugin.tst.ts\npass ./test/types/register.tst.ts\npass ./test/types/reply.tst.ts\npass ./test/types/request.tst.ts\npass ./test/types/route.tst.ts\npass ./test/types/schema.tst.ts\npass ./test/types/serverFactory.tst.ts\npass ./test/types/type-provider.tst.ts\npass ./test/types/using.tst.ts\n\nTargets:    1 passed, 1 total\nTest files: 16 passed, 16 total\nTests:      4 passed, 4 total\nAssertions: 1308 passed, 1308 total\nSuppressed: 62 matched, 62 total\nDuration:   42.5s\n"
+  }
+ ],
+ "notes": [],
+ "started_at": "2027-01-01T12:03:49.131812Z",
+ "duration_seconds": 345.36
+}

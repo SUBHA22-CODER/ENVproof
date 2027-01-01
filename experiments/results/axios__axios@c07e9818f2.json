@@ -1,0 +1,209 @@
+{
+ "schema_version": 1,
+ "tool_version": "0.1.0",
+ "project": "axios/axios",
+ "commit": "c07e9818f22f0a1a206afbf2e0f27f65e7b66053",
+ "verdict": "inconclusive",
+ "verdict_reason": "The tests failed, but they need browsers, which Playwright downloads in a separate step.",
+ "score": null,
+ "deductions": [],
+ "checks": [
+  {
+   "id": "checkout",
+   "title": "Clean checkout",
+   "status": "passed",
+   "detail": "529 files"
+  },
+  {
+   "id": "install",
+   "title": "Fresh install",
+   "status": "passed",
+   "detail": "Node"
+  },
+  {
+   "id": "dependencies",
+   "title": "Dependencies declared",
+   "status": "passed",
+   "detail": "No gap found"
+  },
+  {
+   "id": "lockfile",
+   "title": "Lockfile",
+   "status": "passed",
+   "detail": "No gap found"
+  },
+  {
+   "id": "environment",
+   "title": "Environment variables",
+   "status": "passed",
+   "detail": "No gap found"
+  },
+  {
+   "id": "machine",
+   "title": "No machine-specific needs",
+   "status": "warning",
+   "detail": "1 gap"
+  },
+  {
+   "id": "build",
+   "title": "Build",
+   "status": "passed",
+   "detail": "Node"
+  },
+  {
+   "id": "tests",
+   "title": "Tests",
+   "status": "failed",
+   "detail": "Failed for Node"
+  }
+ ],
+ "findings": [
+  {
+   "code": "tests-failed",
+   "subject": "tests",
+   "title": "The tests failed on a clean machine",
+   "severity": "error",
+   "confidence": "confirmed",
+   "unit": "node:.",
+   "evidence": [
+    {
+     "layer": "clean_room",
+     "detail": "Error: getaddrinfo EAI_AGAIN postman-echo.com",
+     "file": null,
+     "line": null
+    },
+    {
+     "layer": "clean_room",
+     "detail": "AssertionError: Expected values to be strictly equal:",
+     "file": null,
+     "line": null
+    },
+    {
+     "layer": "clean_room",
+     "detail": "Error: connect EADDRNOTAVAIL ::1:8020 - Local (:::0)",
+     "file": null,
+     "line": null
+    }
+   ],
+   "fix": null,
+   "suppressed": false
+  },
+  {
+   "code": "network-during-tests",
+   "subject": "api.example.invalid, child.api.example.invalid, custom-host.axios",
+   "title": "The tests try to reach the network",
+   "severity": "warning",
+   "confidence": "confirmed",
+   "unit": "node:.",
+   "evidence": [
+    {
+     "layer": "runtime",
+     "detail": "Connects to fake-name.axios",
+     "file": "lib/adapters/http.js",
+     "line": 1258
+    },
+    {
+     "layer": "runtime",
+     "detail": "Connects to no-such-domain-987654.com",
+     "file": "lib/adapters/http.js",
+     "line": 1258
+    },
+    {
+     "layer": "runtime",
+     "detail": "Connects to custom-host.axios",
+     "file": "lib/helpers/Http2Sessions.js",
+     "line": 42
+    },
+    {
+     "layer": "runtime",
+     "detail": "Connects to notexistsurl.in.nowhere",
+     "file": "lib/adapters/fetch.js",
+     "line": 532
+    },
+    {
+     "layer": "runtime",
+     "detail": "Connects to direct.example.invalid",
+     "file": null,
+     "line": null
+    }
+   ],
+   "fix": {
+    "summary": "Stub the call, or allow network access during tests.",
+    "file": ".envproof.toml",
+    "snippet": "test_network = true",
+    "status": "suggested"
+   },
+   "suppressed": false
+  },
+  {
+   "code": "runtime-version-undeclared",
+   "subject": "node",
+   "title": "The Node version is not declared",
+   "severity": "info",
+   "confidence": "confirmed",
+   "unit": "node:.",
+   "evidence": [
+    {
+     "layer": "declared",
+     "detail": "Checked with node:24-slim",
+     "file": null,
+     "line": null
+    }
+   ],
+   "fix": {
+    "summary": "State the version you support.",
+    "file": "package.json",
+    "snippet": "\"engines\": { \"node\": \">=22\" }",
+    "status": "suggested"
+   },
+   "suppressed": false
+  }
+ ],
+ "units": [
+  {
+   "id": "node:.",
+   "ecosystem": "node",
+   "directory": ".",
+   "image": "node:24-slim",
+   "image_digest": "node@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202",
+   "declared": 42,
+   "observed": 29,
+   "installed": 576
+  }
+ ],
+ "phases": [
+  {
+   "unit": "node:.",
+   "name": "install",
+   "command": "npm ci",
+   "exit_code": 0,
+   "duration_seconds": 34.86,
+   "timed_out": false,
+   "network": true,
+   "output_tail": "\nadded 631 packages in 34s\n"
+  },
+  {
+   "unit": "node:.",
+   "name": "build",
+   "command": "npm run build",
+   "exit_code": 0,
+   "duration_seconds": 28.69,
+   "timed_out": false,
+   "network": true,
+   "output_tail": "\n> axios@1.21.0 build\n> gulp clear && cross-env NODE_ENV=production rollup -c\n\n[GITHUB_TOKEN is not defined]\n[12:23:13] Using gulpfile /envproof/work/gulpfile.js\n[12:23:13] Starting 'clear'...\n[12:23:13] Finished 'clear' after 13 ms\n\n./index.js → dist/esm/axios.js...\ncreated dist/esm/axios.js in 1.2s\n\n./index.js → dist/esm/axios.min.js...\nCreated bundle axios.min.js: 59.02 kB → 21.35 kB (gzip)\ncreated dist/esm/axios.min.js in 3.3s\n\n./lib/axios.js → dist/axios.js...\ncreated dist/axios.js in 6.6s\n\n./lib/axios.js → dist/axios.min.js...\nCreated bundle axios.min.js: 77.02 kB → 26.37 kB (gzip)\ncreated dist/axios.min.js in 7.2s\n\n./lib/axios.js → dist/browser/axios.cjs...\ncreated dist/browser/axios.cjs in 555ms\n\n./lib/axios.js → dist/node/axios.cjs...\ncreated dist/node/axios.cjs in 2.1s\n"
+  },
+  {
+   "unit": "node:.",
+   "name": "test",
+   "command": "npm run test",
+   "exit_code": 1,
+   "duration_seconds": 93.09,
+   "timed_out": false,
+   "network": false,
+   "output_tail": " (1)\n       ✓ should support Blob 16ms\n     ✓ URLEncoded Form (3)\n       ✓ should post object data as url-encoded form regardless of content-type header casing 68ms\n       ✓ should respect formSerializer config 15ms\n       ✓ should parse nested urlencoded payloads and ignore mismatched content-type 36ms\n     ✓ Data URL (7)\n       ✓ should support requesting data URL as a Buffer 3ms\n       ✓ should support requesting data URL as a Blob (if supported by the environment) 4ms\n       ✓ should support requesting data URL as a String (text) 1ms\n       ✓ should support requesting data URL as a Stream 3ms\n       ✓ should allow a base64 data URL at the Buffer allocation limit 2ms\n       ✓ should reject percent-embedded base64 whose Buffer allocation exceeds the limit 3ms\n       ✓ should count ignored input after base64 padding toward the Buffer allocation limit 3ms\n     ✓ progress (3)\n       ✓ upload (1)\n         ✓ should support upload progress capturing 11092ms\n       ✓ download (2)\n         ✓ should support download progress capturing 11064ms\n         ✓ should flush final download progress before a streamed response closes 79ms\n     ✓ Rate limit (2)\n       ✓ should support upload rate limit 9587ms\n       ✓ should support download rate limit 9599ms\n     ✓ request aborting (1)\n       ✓ should be able to abort the response stream 695ms\n     ✓ should properly handle synchronous errors inside the adapter 3ms\n     ✓ should support function as paramsSerializer value 17ms\n     ✓ DNS (6)\n       ✓ should support a custom DNS lookup function 19ms\n       ✓ should support a custom DNS lookup function with address entry passing 14ms\n       ✓ should support a custom DNS lookup function (async) 23ms\n       ✓ should support a custom DNS lookup function with address entry (async) 16ms\n       ✓ should support a custom DNS lookup function that returns only IP address (async) 11ms\n       ✓ should handle errors 21ms\n     ✓ JSON (1)\n       ✓ should support reviver on JSON.parse 13ms\n     ❯ HTTP2 (24)\n       ✓ should merge request http2Options with its instance config 2ms\n       ✓ should support http2 transport 60ms\n       ✓ should use a custom DNS lookup for HTTP/2 connections 21ms\n       ✓ should reuse an HTTP/2 session with the same custom DNS lookup 26ms\n       ✓ should reject when an HTTP/2 request selects a proxy 4ms\n       ✓ should connect directly for HTTP/2 when only an environment proxy is configured 28ms\n       ✓ should honor proxy false for HTTP/2 with a proxyEnv agent 21ms\n       ✓ should connect directly for HTTP/2 when only the selected agent has proxyEnv 21ms\n       ✓ should reject HTTP/2 connection failures without an uncaught session error 7ms\n       ✓ should support request payload 22ms\n       ✓ should enforce maxBodyLength for HTTP/2 streamed uploads 11ms\n       ✓ should support FormData as a payload 25ms\n       ✓ response types (4)\n         ✓ should support text response type 28ms\n         ✓ should support arraybuffer response type 15ms\n         ✓ should support stream response type 15ms\n         ✓ should support json response type 28ms\n       ✓ should support request timeout 509ms\n       ✓ should support request cancellation 506ms\n       ✓ should support stream response cancellation 17ms\n       ❯ session (5)\n         ✓ should reuse session for the target authority 1017ms\n         × should use different sessions for different authorities 6122ms (retry x2)\n         ✓ should use different sessions for requests with different http2Options set 1029ms\n         ✓ should use the same session for request with the same resolved http2Options set 1026ms\n         ✓ should use different sessions after previous session timeout 5228ms\n     ✓ should not abort stream on settle rejection 25ms\n     ✓ should reject when only the request socket emits an error 14ms\n     ✓ keep-alive (8)\n       ✓ should not emit MaxListenersExceededWarning under concurrent requests through a pooled keep-alive agent (regression #10780) 489ms\n       ✓ should not leak memory via retained request closures under a long burst of keep-alive requests (regression #10780) 1ms\n       ✓ should not fail with \"socket hang up\" when using timeouts 5019ms\n       ✓ should install at most one socket error listener across reused keep-alive sockets 80ms\n       ✓ should reuse one context-free error listener across different sockets 10ms\n       ✓ should not accumulate socket error listeners when a pooled socket is reassigned before the previous request closes (regression #10780) 78ms\n       ✓ should route a socket error to the currently-active request after the socket has been reassigned 23ms\n       ✓ should not throw TypeError when a proxy agent stream does not define setKeepAlive (regression #10908) 5ms\n     ✓ redirect listener accumulation (2)\n       ✓ should not emit MaxListenersExceededWarning when a single request follows >= 11 redirects 95ms\n       ✓ should attach at most one close listener to the outer request across a long redirect chain 74ms\n     ✓ option validation (6)\n       ✓ should reject invalid address with AxiosError 4ms\n       ✓ should reject invalid httpVersion with AxiosError 1ms\n       ✓ should reject Symbol httpVersion with AxiosError 1ms\n       ✓ should reject BigInt httpVersion with AxiosError 1ms\n       ✓ should reject object with throwing primitive conversion httpVersion with AxiosError 1ms\n       ✓ should reject unsupported httpVersion with AxiosError 1ms\n     ✓ socketPath security (11)\n       ✓ allows socketPath when no allowedSocketPaths is set (backwards compatible) 4ms\n       ✓ accepts a path-only url when socketPath is set (regression #6611) 2ms\n       ✓ accepts a path-only url when socketPath matches allowedSocketPaths 4ms\n       ✓ ignores a prototype-polluted socketPath (security, regression #6611) 2ms\n       ✓ allows socketPath when it matches an allowedSocketPaths string 5ms\n       ✓ allows socketPath when it matches an entry in allowedSocketPaths array 4ms\n       ✓ rejects socketPath not in allowedSocketPaths 2ms\n       ✓ rejects socketPath attempting path traversal that escapes allowlist 1ms\n       ✓ treats relative and absolute allowedSocketPaths entries equivalently 3ms\n       ✓ rejects non-string socketPath 1ms\n       ✓ empty allowedSocketPaths array blocks all socketPath values 2ms\n ✓  unit  tests/unit/helpers/isAxiosError.test.js (4 tests) 15ms\n ✓  unit  tests/unit/utils/extend.test.js (3 tests) 9ms\n ✓  unit  tests/unit/helpers/composeSignals.test.js (1 test) 11ms\n ✓  unit  tests/unit/platform.test.js (2 tests) 7ms\n ✓  unit  tests/unit/helpers/spread.test.js (2 tests) 5ms\n ✓  unit  tests/unit/helpers/AxiosURLSearchParams.test.js (1 test) 7ms\n ✓  unit  tests/unit/utils/toFlatObject.test.js (1 test) 6ms\n ✓  unit  tests/unit/cancel/isCancel.test.js (2 tests) 8ms\n ✓  unit  tests/unit/utils/toArray.test.js (1 test) 9ms\n ✓  unit  tests/unit/helpers/cookies.test.js (1 test) 8ms\n ✓  unit  tests/unit/utils/endsWith.test.js (1 test) 5ms\n ✓  unit  tests/unit/utils/kindOf.test.js (1 test) 8ms\n ✓  unit  tests/unit/utils/kindOfTest.test.js (1 test) 7ms\n ✓  unit  tests/unit/helpers/bind.test.js (1 test) 6ms\n ✓  unit  tests/unit/utils/trim.test.js (2 tests) 6ms\n ✓  unit  tests/unit/adapters/formBodyLength.test.js (50 tests) 157ms\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL   unit  tests/unit/regression.test.js > regression > issues > 4999 > should not fail with query parsing\nError: getaddrinfo EAI_AGAIN postman-echo.com\n ❯ AxiosError.from lib/core/AxiosError.js:163:24\n    161|     }\n    162|\n    163|     const axiosError = new AxiosError(message, code || error.code, con…\n       |                        ^\n    164|     // Match native `Error` `cause` semantics: non-enumerable. The wra…\n    165|     // error often carries circular internals (sockets, requests, agen…\n ❯ RedirectableRequest.handleRequestError lib/adapters/http.js:1459:27\n ❯ eventHandlers.<computed> node_modules/follow-redirects/index.js:56:24\n ❯ Axios.request lib/core/Axios.js:80:43\n ❯ tests/unit/regression.test.js:15:26\n\nCaused by: Error: getaddrinfo EAI_AGAIN postman-echo.com\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯\nSerialized Error: { errno: -3001, code: 'EAI_AGAIN', syscall: 'getaddrinfo', hostname: 'postman-echo.com' }\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯\n\n FAIL   unit  tests/unit/adapters/fetch.test.js > supports fetch with nodejs > should handle fetch failed error as an AxiosError with ERR_NETWORK code\nAssertionError: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'EAI_AGAIN'\n- 'ENOTFOUND'\n\n\nExpected: \"ENOTFOUND\"\nReceived: \"EAI_AGAIN\"\n\n ❯ tests/unit/adapters/fetch.test.js:1300:14\n    1298|     } catch (err) {\n    1299|       assert.strictEqual(String(err), 'AxiosError: Network Error');\n    1300|       assert.strictEqual(err.cause && err.cause.code, 'ENOTFOUND');\n       |              ^\n    1301|       // `cause` must be non-enumerable so own-property serialization …\n    1302|       assert.strictEqual(Object.getOwnPropertyDescriptor(err, 'cause')…\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯\n\n FAIL   unit  tests/unit/adapters/http.test.js > supports http with nodejs > should support IPv6 literal strings\nError: connect EADDRNOTAVAIL ::1:8020 - Local (:::0)\n ❯ AxiosError.from lib/core/AxiosError.js:163:24\n    161|     }\n    162|\n    163|     const axiosError = new AxiosError(message, code || error.code, con…\n       |                        ^\n    164|     // Match native `Error` `cause` semantics: non-enumerable. The wra…\n    165|     // error often carries circular internals (sockets, requests, agen…\n ❯ RedirectableRequest.handleRequestError lib/adapters/http.js:1459:27\n ❯ eventHandlers.<computed> node_modules/follow-redirects/index.js:56:24\n ❯ Axios.request lib/core/Axios.js:80:43\n ❯ tests/unit/adapters/http.test.js:130:38\n\nCaused by: Error: connect EADDRNOTAVAIL ::1:8020 - Local (:::0)\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯\nSerialized Error: { errno: -99, code: 'EADDRNOTAVAIL', syscall: 'connect', address: '::1', port: 8020 }\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯\n\n FAIL   unit  tests/unit/adapters/http.test.js > supports http with nodejs > HTTP2 > session > should use different sessions for different authorities\n FAIL   unit  tests/unit/adapters/http.test.js > supports http with nodejs > HTTP2 > session > should use different sessions for different authorities\n FAIL   unit  tests/unit/adapters/http.test.js > supports http with nodejs > HTTP2 > session > should use different sessions for different authorities\nError: Premature close\n ❯ handleStreamEnd node_modules/get-stream/source/stream.js:50:21\n ❯ getStreamIterable node_modules/get-stream/source/stream.js:27:2\n ❯ getStreamContents node_modules/get-stream/source/contents.js:10:20\n ❯ getStreamAsString node_modules/get-stream/source/string.js:10:9\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯\n\n⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯\n\nVitest caught 4 unhandled errors during the test run.\nThis might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.\n\n⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯\nError: browserType.launch: Executable doesn't exist at /envproof/home/.cache/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝\n ❯ node_modules/@vitest/browser-playwright/dist/index.js:1098:55\n ❯ PlaywrightBrowserProvider.createContext node_modules/@vitest/browser-playwright/dist/index.js:1271:19\n ❯ PlaywrightBrowserProvider.openBrowserPage node_modules/@vitest/browser-playwright/dist/index.js:1345:19\n ❯ PlaywrightBrowserProvider.openPage node_modules/@vitest/browser-playwright/dist/index.js:1366:23\n ❯ TestProject._openBrowserPage node_modules/vitest/dist/chunks/index.1TqnEahn.js:6726:3\n ❯ BrowserWorker.openPage node_modules/vitest/dist/chunks/index.1TqnEahn.js:4668:3\n ❯ BrowserWorker.openPages node_modules/vitest/dist/chunks/index.1TqnEahn.js:4648:3\n ❯ BrowserWorker.runTests node_modules/vitest/dist/chunks/index.1TqnEahn.js:4592:3\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯\nSerialized Error: { log: [] }\n\n⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯\nError: browserType.launch: Executable doesn't exist at /envproof/home/.cache/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝\n ❯ node_modules/@vitest/browser-playwright/dist/index.js:1098:55\n ❯ PlaywrightBrowserProvider.createContext node_modules/@vitest/browser-playwright/dist/index.js:1271:19\n ❯ PlaywrightBrowserProvider.openBrowserPage node_modules/@vitest/browser-playwright/dist/index.js:1345:19\n ❯ PlaywrightBrowserProvider.openPage node_modules/@vitest/browser-playwright/dist/index.js:1366:23\n ❯ TestProject._openBrowserPage node_modules/vitest/dist/chunks/index.1TqnEahn.js:6726:3\n ❯ BrowserWorker.openPage node_modules/vitest/dist/chunks/index.1TqnEahn.js:4668:3\n ❯ BrowserWorker.openPages node_modules/vitest/dist/chunks/index.1TqnEahn.js:4648:3\n ❯ BrowserWorker.runTests node_modules/vitest/dist/chunks/index.1TqnEahn.js:4592:3\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯\nSerialized Error: { log: [] }\n\n⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯\nError: browserType.launch: Executable doesn't exist at /envproof/home/.cache/ms-playwright/firefox-1555/firefox/firefox\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝\n ❯ node_modules/@vitest/browser-playwright/dist/index.js:1098:55\n ❯ PlaywrightBrowserProvider.createContext node_modules/@vitest/browser-playwright/dist/index.js:1271:19\n ❯ PlaywrightBrowserProvider.openBrowserPage node_modules/@vitest/browser-playwright/dist/index.js:1345:19\n ❯ PlaywrightBrowserProvider.openPage node_modules/@vitest/browser-playwright/dist/index.js:1366:23\n ❯ TestProject._openBrowserPage node_modules/vitest/dist/chunks/index.1TqnEahn.js:6726:3\n ❯ BrowserWorker.openPage node_modules/vitest/dist/chunks/index.1TqnEahn.js:4668:3\n ❯ BrowserWorker.openPages node_modules/vitest/dist/chunks/index.1TqnEahn.js:4648:3\n ❯ BrowserWorker.runTests node_modules/vitest/dist/chunks/index.1TqnEahn.js:4592:3\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯\nSerialized Error: { log: [] }\n\n⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯\nError: browserType.launch: Executable doesn't exist at /envproof/home/.cache/ms-playwright/webkit-2370/pw_run.sh\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝\n ❯ node_modules/@vitest/browser-playwright/dist/index.js:1098:55\n ❯ PlaywrightBrowserProvider.createContext node_modules/@vitest/browser-playwright/dist/index.js:1271:19\n ❯ PlaywrightBrowserProvider.openBrowserPage node_modules/@vitest/browser-playwright/dist/index.js:1345:19\n ❯ PlaywrightBrowserProvider.openPage node_modules/@vitest/browser-playwright/dist/index.js:1366:23\n ❯ TestProject._openBrowserPage node_modules/vitest/dist/chunks/index.1TqnEahn.js:6726:3\n ❯ BrowserWorker.openPage node_modules/vitest/dist/chunks/index.1TqnEahn.js:4668:3\n ❯ BrowserWorker.openPages node_modules/vitest/dist/chunks/index.1TqnEahn.js:4648:3\n ❯ BrowserWorker.runTests node_modules/vitest/dist/chunks/index.1TqnEahn.js:4592:3\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯\nSerialized Error: { log: [] }\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯\n\n\n Test Files  3 failed | 72 passed (183)\n      Tests  4 failed | 1730 passed (1734)\n     Errors  4 errors\n   Start at  12:23:42\n   Duration  89.27s (tests 76%, import 15%, transform 8%, worker 1%)\n\nerror during close browserType.launch: Executable doesn't exist at /envproof/home/.cache/ms-playwright/firefox-1555/firefox/firefox\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝\n    at /envproof/work/node_modules/@vitest/browser-playwright/dist/index.js:1098:55\n    at async PlaywrightBrowserProvider.createContext (/envproof/work/node_modules/@vitest/browser-playwright/dist/index.js:1271:19)\n    at async PlaywrightBrowserProvider.openBrowserPage (/envproof/work/node_modules/@vitest/browser-playwright/dist/index.js:1345:19)\n    at async PlaywrightBrowserProvider.openPage (/envproof/work/node_modules/@vitest/browser-playwright/dist/index.js:1366:23)\n    at async TestProject._openBrowserPage (/envproof/work/node_modules/vitest/dist/chunks/index.1TqnEahn.js:6726:3)\n    at async BrowserWorker.openPage (/envproof/work/node_modules/vitest/dist/chunks/index.1TqnEahn.js:4668:3)\n    at async BrowserWorker.openPages (/envproof/work/node_modules/vitest/dist/chunks/index.1TqnEahn.js:4648:3)\n    at async BrowserWorker.runTests (/envproof/work/node_modules/vitest/dist/chunks/index.1TqnEahn.js:4592:3) {\n  log: [],\n  name: 'Error',\n  type: 'Unhandled Error',\n  stacks: [\n    {\n      method: '',\n      file: '/envproof/work/node_modules/@vitest/browser-playwright/dist/index.js',\n      line: 1098,\n      column: 55\n    },\n    {\n      method: 'PlaywrightBrowserProvider.createContext',\n      file: '/envproof/work/node_modules/@vitest/browser-playwright/dist/index.js',\n      line: 1271,\n      column: 19\n    },\n    {\n      method: 'PlaywrightBrowserProvider.openBrowserPage',\n      file: '/envproof/work/node_modules/@vitest/browser-playwright/dist/index.js',\n      line: 1345,\n      column: 19\n    },\n    {\n      method: 'PlaywrightBrowserProvider.openPage',\n      file: '/envproof/work/node_modules/@vitest/browser-playwright/dist/index.js',\n      line: 1366,\n      column: 23\n    },\n    {\n      method: 'TestProject._openBrowserPage',\n      file: '/envproof/work/node_modules/vitest/dist/chunks/index.1TqnEahn.js',\n      line: 6726,\n      column: 3\n    },\n    {\n      method: 'BrowserWorker.openPage',\n      file: '/envproof/work/node_modules/vitest/dist/chunks/index.1TqnEahn.js',\n      line: 4668,\n      column: 3\n    },\n    {\n      method: 'BrowserWorker.openPages',\n      file: '/envproof/work/node_modules/vitest/dist/chunks/index.1TqnEahn.js',\n      line: 4648,\n      column: 3\n    },\n    {\n      method: 'BrowserWorker.runTests',\n      file: '/envproof/work/node_modules/vitest/dist/chunks/index.1TqnEahn.js',\n      line: 4592,\n      column: 3\n    }\n  ]\n}\n"
+  }
+ ],
+ "notes": [],
+ "started_at": "2027-01-01T12:22:15.824204Z",
+ "duration_seconds": 179.78
+}

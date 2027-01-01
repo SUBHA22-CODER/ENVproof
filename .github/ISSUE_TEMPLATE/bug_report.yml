@@ -1,0 +1,62 @@
+name: Bug report
+description: Report a crash, incorrect verdict, false positive, or unexpected behavior.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a bug! For security vulnerabilities, please use
+        **Security -> Report a vulnerability** instead of opening a public issue.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the behavior you saw, and what you expected instead.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - CLI (`envproof`)
+        - Static analysis / detector
+        - Docker sandbox / runner
+        - GitHub Action (`action.yml`)
+        - API / worker (`envproof-server`)
+        - Web dashboard (`web/`)
+        - Documentation
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: ENVPROOF version or commit SHA
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, Docker version (and Node version if relevant).
+      placeholder: "Ubuntu 24.04, Python 3.13, Docker 28.x"
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Include the command run, relevant `.envproof.toml` (no secrets), or repository URL if public.
+    validations:
+      required: true
+
+  - type: textarea
+    id: output
+    attributes:
+      label: Relevant output or report excerpt
+      description: Remove any tokens, passwords, or private data before pasting.
+      render: text

@@ -1,0 +1,125 @@
+# The whole platform on one machine. Copy .env.example to .env first.
+name: envproof
+
+x-server: &server
+  environment: &settings
+    ENVPROOF_DATABASE_URL: postgresql+psycopg://envproof:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/envproof
+    ENVPROOF_REDIS_URL: redis://redis:6379/0
+    ENVPROOF_PUBLIC_URL: ${ENVPROOF_PUBLIC_URL:-http://localhost:3000}
+    ENVPROOF_DOCS: ${ENVPROOF_DOCS:-false}
+    ENVPROOF_LOG_LEVEL: ${ENVPROOF_LOG_LEVEL:-INFO}
+    ENVPROOF_REQUESTS_PER_MINUTE: ${ENVPROOF_REQUESTS_PER_MINUTE:-120}
+  restart: unless-stopped
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  logging: &logging
+    driver: json-file
+    options: { max-size: 10m, max-file: "5" }
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: envproof
+      POSTGRES_DB: envproof
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes: ["postgres:/var/lib/postgresql/data"]
+    networks: [data]
+    restart: unless-stopped
+    logging: *logging
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "envproof", "-d", "envproof"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  redis:
+    image: redis:8-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "noeviction"]
+    volumes: ["redis:/data"]
+    networks: [data]
+    restart: unless-stopped
+    logging: *logging
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  migrate:
+    <<: *server
+    image: envproof-api
+    build: { context: ., target: api }
+    command: ["envproof-server", "migrate"]
+    networks: [data]
+    restart: "no"
+    healthcheck: { disable: true }
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  api:
+    <<: *server
+    image: envproof-api
+    build: { context: ., target: api }
+    command: ["envproof-server", "serve", "--host", "0.0.0.0", "--workers", "${API_WORKERS:-4}"]
+    environment:
+      <<: *settings
+      # The API checks webhook signatures. It never holds the GitHub App's private key.
+      ENVPROOF_GITHUB_WEBHOOK_SECRET: ${ENVPROOF_GITHUB_WEBHOOK_SECRET:-}
+    read_only: true
+    tmpfs: [/tmp]
+    networks: [data, public]
+    ports: ["127.0.0.1:${API_PORT:-8000}:8000"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+
+  # Access to the Docker socket is equal to root on this machine. Run the worker on a machine of its own in production.
+  worker:
+    <<: *server
+    image: envproof-worker
+    build: { context: ., target: worker }
+    command: ["envproof-server", "worker", "--concurrency", "${WORKER_CONCURRENCY:-2}"]
+    environment:
+      <<: *settings
+      ENVPROOF_GITHUB_APP_ID: ${ENVPROOF_GITHUB_APP_ID:-}
+      ENVPROOF_GITHUB_PRIVATE_KEY_FILE: ${ENVPROOF_GITHUB_PRIVATE_KEY_FILE:-}
+      ENVPROOF_SANDBOX_MEMORY: ${ENVPROOF_SANDBOX_MEMORY:-2g}
+      ENVPROOF_SANDBOX_CPUS: ${ENVPROOF_SANDBOX_CPUS:-2}
+      ENVPROOF_RUN_TIMEOUT: ${ENVPROOF_RUN_TIMEOUT:-3600}
+      ENVPROOF_ALLOWED_IMAGES: ${ENVPROOF_ALLOWED_IMAGES:-[]}
+    group_add: ["${DOCKER_GID:-0}"]
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./secrets:/run/secrets:ro
+    networks: [data, public]
+    stop_grace_period: 2m
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+
+  web:
+    image: envproof-web
+    build: ./web
+    environment:
+      ENVPROOF_API_URL: http://api:8000
+      ENVPROOF_INSECURE_COOKIES: ${ENVPROOF_INSECURE_COOKIES:-false}
+    read_only: true
+    tmpfs: [/tmp, /web/.next/cache]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [public]
+    ports: ["127.0.0.1:${WEB_PORT:-3000}:3000"]
+    restart: unless-stopped
+    logging: *logging
+    depends_on:
+      api: { condition: service_healthy }
+
+networks:
+  data:
+    internal: true
+  public:
+
+volumes:
+  postgres:
+  redis:

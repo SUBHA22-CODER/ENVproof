@@ -1,0 +1,209 @@
+{
+ "schema_version": 1,
+ "tool_version": "0.1.0",
+ "project": "axios/axios",
+ "commit": "326843a3902d73c9f6af9bad7b55e2412566a251",
+ "verdict": "inconclusive",
+ "verdict_reason": "The tests failed, but they need browsers, which Playwright downloads in a separate step.",
+ "score": null,
+ "deductions": [],
+ "checks": [
+  {
+   "id": "checkout",
+   "title": "Clean checkout",
+   "status": "passed",
+   "detail": "506 files"
+  },
+  {
+   "id": "install",
+   "title": "Fresh install",
+   "status": "passed",
+   "detail": "Node"
+  },
+  {
+   "id": "dependencies",
+   "title": "Dependencies declared",
+   "status": "passed",
+   "detail": "No gap found"
+  },
+  {
+   "id": "lockfile",
+   "title": "Lockfile",
+   "status": "passed",
+   "detail": "No gap found"
+  },
+  {
+   "id": "environment",
+   "title": "Environment variables",
+   "status": "passed",
+   "detail": "No gap found"
+  },
+  {
+   "id": "machine",
+   "title": "No machine-specific needs",
+   "status": "warning",
+   "detail": "1 gap"
+  },
+  {
+   "id": "build",
+   "title": "Build",
+   "status": "passed",
+   "detail": "Node"
+  },
+  {
+   "id": "tests",
+   "title": "Tests",
+   "status": "failed",
+   "detail": "Failed for Node"
+  }
+ ],
+ "findings": [
+  {
+   "code": "tests-failed",
+   "subject": "tests",
+   "title": "The tests failed on a clean machine",
+   "severity": "error",
+   "confidence": "confirmed",
+   "unit": "node:.",
+   "evidence": [
+    {
+     "layer": "clean_room",
+     "detail": "Error: getaddrinfo EAI_AGAIN postman-echo.com",
+     "file": null,
+     "line": null
+    },
+    {
+     "layer": "clean_room",
+     "detail": "AssertionError: Expected values to be strictly equal:",
+     "file": null,
+     "line": null
+    },
+    {
+     "layer": "clean_room",
+     "detail": "Error: connect EADDRNOTAVAIL ::1:8020 - Local (:::0)",
+     "file": null,
+     "line": null
+    }
+   ],
+   "fix": null,
+   "suppressed": false
+  },
+  {
+   "code": "network-during-tests",
+   "subject": "api.example.invalid, child.api.example.invalid, custom-host.axios",
+   "title": "The tests try to reach the network",
+   "severity": "warning",
+   "confidence": "confirmed",
+   "unit": "node:.",
+   "evidence": [
+    {
+     "layer": "runtime",
+     "detail": "Connects to fake-name.axios",
+     "file": "lib/adapters/http.js",
+     "line": 1258
+    },
+    {
+     "layer": "runtime",
+     "detail": "Connects to no-such-domain-987654.com",
+     "file": "lib/adapters/http.js",
+     "line": 1258
+    },
+    {
+     "layer": "runtime",
+     "detail": "Connects to custom-host.axios",
+     "file": "lib/helpers/Http2Sessions.js",
+     "line": 42
+    },
+    {
+     "layer": "runtime",
+     "detail": "Connects to notexistsurl.in.nowhere",
+     "file": "lib/adapters/fetch.js",
+     "line": 532
+    },
+    {
+     "layer": "runtime",
+     "detail": "Connects to direct.example.invalid",
+     "file": null,
+     "line": null
+    }
+   ],
+   "fix": {
+    "summary": "Stub the call, or allow network access during tests.",
+    "file": ".envproof.toml",
+    "snippet": "test_network = true",
+    "status": "suggested"
+   },
+   "suppressed": false
+  },
+  {
+   "code": "runtime-version-undeclared",
+   "subject": "node",
+   "title": "The Node version is not declared",
+   "severity": "info",
+   "confidence": "confirmed",
+   "unit": "node:.",
+   "evidence": [
+    {
+     "layer": "declared",
+     "detail": "Checked with node:24-slim",
+     "file": null,
+     "line": null
+    }
+   ],
+   "fix": {
+    "summary": "State the version you support.",
+    "file": "package.json",
+    "snippet": "\"engines\": { \"node\": \">=22\" }",
+    "status": "suggested"
+   },
+   "suppressed": false
+  }
+ ],
+ "units": [
+  {
+   "id": "node:.",
+   "ecosystem": "node",
+   "directory": ".",
+   "image": "node:24-slim",
+   "image_digest": "node@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202",
+   "declared": 42,
+   "observed": 29,
+   "installed": 578
+  }
+ ],
+ "phases": [
+  {
+   "unit": "node:.",
+   "name": "install",
+   "command": "npm ci",
+   "exit_code": 0,
+   "duration_seconds": 36.5,
+   "timed_out": false,
+   "network": true,
+   "output_tail": "\nadded 633 packages in 36s\n"
+  },
+  {
+   "unit": "node:.",
+   "name": "build",
+   "command": "npm run build",
+   "exit_code": 0,
+   "duration_seconds": 28.36,
+   "timed_out": false,
+   "network": true,
+   "output_tail": "\n> axios@1.20.0 build\n> gulp clear && cross-env NODE_ENV=production rollup -c\n\n[GITHUB_TOKEN is not defined]\n[12:23:39] Using gulpfile /envproof/work/gulpfile.js\n[12:23:39] Starting 'clear'...\n[12:23:39] Finished 'clear' after 6.84 ms\n\n./index.js → dist/esm/axios.js...\ncreated dist/esm/axios.js in 1s\n\n./index.js → dist/esm/axios.min.js...\nCreated bundle axios.min.js: 58.92 kB → 21.34 kB (gzip)\ncreated dist/esm/axios.min.js in 5.1s\n\n./lib/axios.js → dist/axios.js...\ncreated dist/axios.js in 7.9s\n\n./lib/axios.js → dist/axios.min.js...\nCreated bundle axios.min.js: 76.87 kB → 26.36 kB (gzip)\ncreated dist/axios.min.js in 6.7s\n\n./lib/axios.js → dist/browser/axios.cjs...\ncreated dist/browser/axios.cjs in 632ms\n\n./lib/axios.js → dist/node/axios.cjs...\ncreated dist/node/axios.cjs in 2.5s\n"
+  },
+  {
+   "unit": "node:.",
+   "name": "test",
+   "command": "npm run test",
+   "exit_code": 1,
+   "duration_seconds": 89.36,
+   "timed_out": false,
+   "network": false,
+   "output_tail": "ects is 0 19ms\n           ✓ should support decompression 19ms\n           ✓ should not fail if response content-length header is missing (deflate) 13ms\n           ✓ should not fail with chunked responses (without Content-Length header) 13ms\n           ✓ should not fail with an empty response without content-length header (Z_BUF_ERROR) 8ms\n           ✓ should not fail with an empty response with content-length header (Z_BUF_ERROR) 11ms\n           ✓ should reject when the server aborts mid-stream and maxRedirects is 0 24ms\n           ✓ should support decompression 15ms\n           ✓ should not fail if response content-length header is missing (br) 9ms\n           ✓ should not fail with chunked responses (without Content-Length header) 10ms\n           ✓ should not fail with an empty response without content-length header (Z_BUF_ERROR) 9ms\n           ✓ should not fail with an empty response with content-length header (Z_BUF_ERROR) 12ms\n           ✓ should reject when the server aborts mid-stream and maxRedirects is 0 22ms\n           ✓ should support decompression 11ms\n           ✓ should not fail if response content-length header is missing (zstd) 10ms\n           ✓ should not fail with chunked responses (without Content-Length header) 11ms\n           ✓ should not fail with an empty response without content-length header (Z_BUF_ERROR) 8ms\n           ✓ should not fail with an empty response with content-length header (Z_BUF_ERROR) 9ms\n           ✓ should reject when the server aborts mid-stream and maxRedirects is 0 17ms\n     ✓ should support UTF8 15ms\n     ✓ should support basic auth 10ms\n     ✓ should decode basic auth credentials from the request URL 14ms\n     ✓ keeps malformed URL credentials percent-encoding and does not throw 11ms\n     ✓ should support password-only basic auth credentials from the request URL 11ms\n     ✓ should support basic auth with a header 13ms\n     ✓ should ignore inherited nested request option fields in http adapter 21ms\n     ✓ should ignore inherited proxy when http adapter receives a plain config 20ms\n     ✓ should ignore inherited paramsSerializer when http adapter receives a plain config 9ms\n     ✓ should preserve basic auth across same-origin 303 POST -> GET redirect 23ms\n     ✓ should strip basic auth on cross-origin redirect 23ms\n     ✓ should preserve basic auth across multi-hop same-origin redirects 35ms\n     ✓ should provides a default User-Agent header 39ms\n     ✓ should allow the User-Agent header to be overridden 13ms\n     ✓ should allow the Content-Length header to be overridden 19ms\n     ✓ should support max content length 15ms\n     ✓ should support max content length for redirected 31ms\n     ✓ should support max body length 11ms\n     ✓ should enforce maxContentLength for streamed responses 32ms\n     ✓ should allow streamed responses under maxContentLength 16ms\n     ✓ should enforce maxBodyLength for streamed uploads with maxRedirects: 0 28ms\n     ✓ should allow streamed uploads under maxBodyLength with maxRedirects: 0 13ms\n     ✓ should properly support default max body length (follow-redirects as well)  1703ms\n     ✓ should display error while parsing params 16ms\n     ✓ should support sockets 7ms\n       ✓ should support streams 34ms\n       ✓ should pass errors for a failed stream 17ms\n       ✓ should destroy the response stream with an error on request stream destroying  1026ms\n     ✓ should support buffers 17ms\n     ✓ should support HTTP proxies 12ms\n     ✓ should support HTTPS proxies 84ms\n     ✓ should CONNECT-tunnel HTTPS targets through an HTTP proxy by default (issue #6320) 25ms\n     ✓ should apply httpsAgent TLS options to CONNECT-tunneled origins (issue #10953) 29ms\n       ✓ applies https.globalAgent TLS options to the tunneled origin 40ms\n       ✓ observes global CA installation and removal after tunnel caching 56ms\n       ✓ observes a replacement global agent after tunnel caching 36ms\n       ✓ preserves explicit CA arrays independently of global trust 25ms\n       ✓ does not merge global trust into an explicit agent 34ms\n       ✓ observes explicit-agent CA changes after tunnel caching 56ms\n       ✓ preserves the global certificate identity check 24ms\n       ✓ does not apply global ca to the HTTPS proxy connection 20ms\n       ✓ does not apply global rejectUnauthorized to the HTTPS proxy connection 26ms\n       ✓ preserves explicit TLS options for an HTTPS proxy and its origin 44ms\n     ✓ should surface a CONNECT 407 from the proxy as an AxiosError (issue #6320) 15ms\n     ✓ should not pass through disabled proxy 7ms\n     ✓ should support proxy set via env var 36ms\n     ✓ should detect Node native env proxy support from the selected agent 1ms\n     ✓ should report proxy false as direct when the selected agent uses proxyEnv 0ms\n     ✓ should leave env proxy handling to supported Node versions when the selected agent uses proxyEnv 13ms\n     ✓ should keep axios env proxy handling when the selected agent has no proxyEnv 17ms\n     ✓ should support HTTPS proxy set via env var 53ms\n     ✓ should re-evaluate proxy on redirect when proxy set via env var 21ms\n     ✓ should not use proxy for domains in no_proxy 15ms\n     ✓ should not use proxy for localhost with trailing dot when listed in no_proxy 21ms\n     ✓ should not use proxy for bracketed IPv6 loopback when listed in no_proxy 18ms\n     ✓ should use proxy for domains not in no_proxy 41ms\n     ✓ should support HTTP proxy auth 9ms\n     ✓ should support proxy auth from env 19ms\n       ✓ should throw error 3ms\n       ✓ hostname and trailing colon in protocol 1ms\n       ✓ hostname and no trailing colon in protocol 0ms\n       ✓ both hostname and host -> hostname takes precedence 0ms\n       ✓ only host and https protocol 0ms\n       ✓ defaults the Host header to the request target when the user does not set one 0ms\n       ✓ preserves a user-supplied lowercase host header 1ms\n       ✓ preserves a user-supplied Host header regardless of casing 0ms\n       ✓ preserves a user-supplied Host header across a redirect re-invocation 0ms\n       ✓ ignores polluted prototype Host fields when detecting user-supplied headers 1ms\n       ✓ clears a stale Proxy-Authorization header when redirected request resolves to no proxy (configProxy=false) 1ms\n       ✓ clears a stale Proxy-Authorization header when environment-derived proxy is bypassed on redirect (NO_PROXY) 10ms\n       ✓ replaces Proxy-Authorization when redirect target resolves to a different proxy without credentials 1ms\n       ✓ strips stale Proxy-Authorization when the beforeRedirects.proxy hook is invoked with configProxy=false 1ms\n       ✓ preserves a user-supplied Proxy-Authorization header on the initial request when no proxy is configured 0ms\n       ✓ strips stale Proxy-Authorization regardless of header key casing 1ms\n       ✓ does not forward Proxy-Authorization to a redirect target that resolves to no-proxy 21ms\n     ✓ should support cancel 18ms\n     ✓ should combine baseURL and url 15ms\n     ✓ should support HTTP protocol  1015ms\n     ✓ should support HTTPS protocol  1032ms\n       ✓ reuses the same tunneling agent for repeated requests through the same proxy 2ms\n       ✓ still tunnels through the proxy when a non-proxy httpsAgent is supplied 1ms\n       ✓ includes user httpsAgent options in the tunneling agent constructor options 1ms\n       ✓ respects a user-supplied HttpsProxyAgent without installing its own 0ms\n       ✓ does not strip a user-supplied HttpsProxyAgent on redirect 1ms\n       ✓ strips its own tunneling agent on redirect when the redirect target has no proxy 0ms\n       ✓ handles IPv6 literal proxy hosts 0ms\n     ✓ should return malformed URL 2ms\n     ✓ should return unsupported protocol 2ms\n     ✓ rejects malformed HTTP URLs before Node URL normalization and preserves config 5ms\n     ✓ should supply a user-agent if one is not specified 20ms\n     ✓ should omit a user-agent if one is explicitly disclaimed 10ms\n     ✓ should throw an error if http server that aborts a chunked request 212ms\n     ✓ should able to cancel multiple requests with CancelToken 74ms\n         ✓ should allow passing FormData  2123ms\n         ✓ should allow passing FormData 38ms\n         ✓ should not use inherited Symbol.iterator for request or response headers 11ms\n         ✓ should not merge prototype-polluted getHeaders into outgoing request 11ms\n         ✓ preserves legacy getHeaders() propagation by default 15ms\n         ✓ only copies content headers when formDataHeaderPolicy is content-only 10ms\n         ✓ ignores undefined getHeaders() results with content-only policy 10ms\n       ✓ should properly serialize nested objects for parsing with multer.js (express.js) 62ms\n       ✓ should only match explicit routes for express 5 form handlers 50ms\n       ✓ should support Blob 22ms\n       ✓ should post object data as url-encoded form regardless of content-type header casing 73ms\n       ✓ should respect formSerializer config 19ms\n       ✓ should parse nested urlencoded payloads and ignore mismatched content-type 39ms\n       ✓ should support requesting data URL as a Buffer 4ms\n       ✓ should support requesting data URL as a Blob (if supported by the environment) 8ms\n       ✓ should support requesting data URL as a String (text) 1ms\n       ✓ should support requesting data URL as a Stream 2ms\n       ✓ should allow a base64 data URL at the Buffer allocation limit 2ms\n       ✓ should reject percent-embedded base64 whose Buffer allocation exceeds the limit 5ms\n       ✓ should count ignored input after base64 padding toward the Buffer allocation limit 7ms\n         ✓ should support upload progress capturing  11038ms\n         ✓ should support download progress capturing  11035ms\n         ✓ should flush final download progress before a streamed response closes 53ms\n       ✓ should support upload rate limit  9554ms\n       ✓ should support download rate limit  9543ms\n       ✓ should be able to abort the response stream  621ms\n     ✓ should properly handle synchronous errors inside the adapter 2ms\n     ✓ should support function as paramsSerializer value 11ms\n       ✓ should support a custom DNS lookup function 17ms\n       ✓ should support a custom DNS lookup function with address entry passing 10ms\n       ✓ should support a custom DNS lookup function (async) 21ms\n       ✓ should support a custom DNS lookup function with address entry (async) 10ms\n       ✓ should support a custom DNS lookup function that returns only IP address (async) 9ms\n       ✓ should handle errors 17ms\n       ✓ should support reviver on JSON.parse 11ms\n       ✓ should merge request http2Options with its instance config 1ms\n       ✓ should support http2 transport 34ms\n       ✓ should use a custom DNS lookup for HTTP/2 connections 18ms\n       ✓ should reuse an HTTP/2 session with the same custom DNS lookup 13ms\n       ✓ should reject when an HTTP/2 request selects a proxy 5ms\n       ✓ should connect directly for HTTP/2 when only an environment proxy is configured 15ms\n       ✓ should honor proxy false for HTTP/2 with a proxyEnv agent 12ms\n       ✓ should connect directly for HTTP/2 when only the selected agent has proxyEnv 12ms\n       ✓ should reject HTTP/2 connection failures without an uncaught session error 5ms\n       ✓ should support request payload 15ms\n       ✓ should enforce maxBodyLength for HTTP/2 streamed uploads 15ms\n       ✓ should support FormData as a payload 13ms\n         ✓ should support text response type 10ms\n         ✓ should support arraybuffer response type 9ms\n         ✓ should support stream response type 13ms\n         ✓ should support json response type 15ms\n       ✓ should support request timeout  508ms\n       ✓ should support request cancellation  507ms\n       ✓ should support stream response cancellation 13ms\n         ✓ should reuse session for the target authority  1016ms\n         ✓ should use different sessions for different authorities  6069ms (retry x2)\n         ✓ should use different sessions for requests with different http2Options set  1015ms\n         ✓ should use the same session for request with the same resolved http2Options set  1010ms\n         ✓ should use different sessions after previous session timeout  5222ms\n     ✓ should not abort stream on settle rejection 31ms\n     ✓ should reject when only the request socket emits an error 8ms\n       ✓ should not emit MaxListenersExceededWarning under concurrent requests through a pooled keep-alive agent (regression #10780)  475ms\n       ✓ should not leak memory via retained request closures under a long burst of keep-alive requests (regression #10780) 1ms\n       ✓ should not fail with \"socket hang up\" when using timeouts  5056ms\n       ✓ should install at most one socket error listener across reused keep-alive sockets  412ms\n       ✓ should reuse one context-free error listener across different sockets 48ms\n       ✓ should not accumulate socket error listeners when a pooled socket is reassigned before the previous request closes (regression #10780) 271ms\n       ✓ should route a socket error to the currently-active request after the socket has been reassigned 14ms\n       ✓ should not throw TypeError when a proxy agent stream does not define setKeepAlive (regression #10908) 5ms\n       ✓ should not emit MaxListenersExceededWarning when a single request follows >= 11 redirects 179ms\n       ✓ should attach at most one close listener to the outer request across a long redirect chain 150ms\n       ✓ should reject invalid address with AxiosError 7ms\n       ✓ should reject invalid httpVersion with AxiosError 2ms\n       ✓ should reject Symbol httpVersion with AxiosError 2ms\n       ✓ should reject BigInt httpVersion with AxiosError 1ms\n       ✓ should reject object with throwing primitive conversion httpVersion with AxiosError 2ms\n       ✓ should reject unsupported httpVersion with AxiosError 3ms\n       ✓ allows socketPath when no allowedSocketPaths is set (backwards compatible) 9ms\n       ✓ accepts a path-only url when socketPath is set (regression #6611) 4ms\n       ✓ accepts a path-only url when socketPath matches allowedSocketPaths 4ms\n       ✓ ignores a prototype-polluted socketPath (security, regression #6611) 5ms\n       ✓ allows socketPath when it matches an allowedSocketPaths string 5ms\n       ✓ allows socketPath when it matches an entry in allowedSocketPaths array 4ms\n       ✓ rejects socketPath not in allowedSocketPaths 3ms\n       ✓ rejects socketPath attempting path traversal that escapes allowlist 2ms\n       ✓ treats relative and absolute allowedSocketPaths entries equivalently 5ms\n       ✓ rejects non-string socketPath 2ms\n       ✓ empty allowedSocketPaths array blocks all socketPath values 2ms\n ✓  unit  tests/unit/utils/endsWith.test.js (1 test) 8ms\n ✓  unit  tests/unit/utils/kindOf.test.js (1 test) 9ms\n ✓  unit  tests/unit/utils/kindOfTest.test.js (1 test) 12ms\n ✓  unit  tests/unit/helpers/bind.test.js (1 test) 7ms\n ✓  unit  tests/unit/utils/trim.test.js (2 tests) 8ms\n ✓  unit  tests/unit/adapters/formBodyLength.test.js (50 tests) 348ms\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL   unit  tests/unit/regression.test.js > regression > issues > 4999 > should not fail with query parsing\nError: getaddrinfo EAI_AGAIN postman-echo.com\n ❯ AxiosError.from lib/core/AxiosError.js:163:24\n    161|     }\n    162|\n    163|     const axiosError = new AxiosError(message, code || error.code, con…\n       |                        ^\n    164|     // Match native `Error` `cause` semantics: non-enumerable. The wra…\n    165|     // error often carries circular internals (sockets, requests, agen…\n ❯ RedirectableRequest.handleRequestError lib/adapters/http.js:1459:27\n ❯ ClientRequest.eventHandlers.<computed> node_modules/follow-redirects/index.js:56:24\n ❯ Axios.request lib/core/Axios.js:80:43\n ❯ tests/unit/regression.test.js:15:26\n\nCaused by: Error: getaddrinfo EAI_AGAIN postman-echo.com\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯\nSerialized Error: { errno: -3001, code: 'EAI_AGAIN', syscall: 'getaddrinfo', hostname: 'postman-echo.com' }\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯\n\n FAIL   unit  tests/unit/adapters/fetch.test.js > supports fetch with nodejs > should handle fetch failed error as an AxiosError with ERR_NETWORK code\nAssertionError: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'EAI_AGAIN'\n- 'ENOTFOUND'\n\n\nExpected: \"ENOTFOUND\"\nReceived: \"EAI_AGAIN\"\n\n ❯ tests/unit/adapters/fetch.test.js:1300:14\n    1298|     } catch (err) {\n    1299|       assert.strictEqual(String(err), 'AxiosError: Network Error');\n    1300|       assert.strictEqual(err.cause && err.cause.code, 'ENOTFOUND');\n       |              ^\n    1301|       // `cause` must be non-enumerable so own-property serialization …\n    1302|       assert.strictEqual(Object.getOwnPropertyDescriptor(err, 'cause')…\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯\n\n FAIL   unit  tests/unit/adapters/http.test.js > supports http with nodejs > should support IPv6 literal strings\nError: connect EADDRNOTAVAIL ::1:8020 - Local (:::0)\n ❯ AxiosError.from lib/core/AxiosError.js:163:24\n    161|     }\n    162|\n    163|     const axiosError = new AxiosError(message, code || error.code, con…\n       |                        ^\n    164|     // Match native `Error` `cause` semantics: non-enumerable. The wra…\n    165|     // error often carries circular internals (sockets, requests, agen…\n ❯ RedirectableRequest.handleRequestError lib/adapters/http.js:1459:27\n ❯ ClientRequest.eventHandlers.<computed> node_modules/follow-redirects/index.js:56:24\n ❯ Axios.request lib/core/Axios.js:80:43\n ❯ tests/unit/adapters/http.test.js:130:38\n\nCaused by: Error: connect EADDRNOTAVAIL ::1:8020 - Local (:::0)\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯\nSerialized Error: { errno: -99, code: 'EADDRNOTAVAIL', syscall: 'connect', address: '::1', port: 8020 }\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯\n\n⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯\n\nVitest caught 1 unhandled error during the test run.\nThis might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.\n\n⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯\nError: browserType.launch: Executable doesn't exist at /envproof/home/.cache/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝\n ❯ node_modules/@vitest/browser-playwright/dist/index.js:941:55\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯\nSerialized Error: { log: [] }\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯\n\n\n Test Files  3 failed | 71 passed (182)\n      Tests  3 failed | 1697 passed (1700)\n     Errors  1 error\n   Start at  12:24:09\n   Duration  85.97s (transform 7.31s, setup 0ms, import 29.92s, tests 113.55s, environment 13ms)\n\nerror during close browserType.launch: Executable doesn't exist at /envproof/home/.cache/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝\n    at /envproof/work/node_modules/@vitest/browser-playwright/dist/index.js:941:55 {\n  log: [],\n  name: 'Error',\n  type: 'Unhandled Error',\n  stacks: [\n    {\n      method: '',\n      file: '/envproof/work/node_modules/@vitest/browser-playwright/dist/index.js',\n      line: 941,\n      column: 55\n    }\n  ]\n}\n"
+  }
+ ],
+ "notes": [],
+ "started_at": "2027-01-01T12:22:42.623599Z",
+ "duration_seconds": 176.78
+}
