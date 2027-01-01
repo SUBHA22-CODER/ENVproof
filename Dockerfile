@@ -1,5 +1,5 @@
 # The API and the worker. They share one build; only the worker can start sandboxes.
-FROM python:3.13-slim AS build
+FROM python:3.15-slim AS build
 WORKDIR /src
 COPY requirements.lock ./
 RUN python -m venv /opt/envproof \
@@ -11,7 +11,7 @@ RUN python -m venv /opt/build && /opt/build/bin/pip install --no-cache-dir hatch
  && /opt/build/bin/pip wheel --no-deps --no-build-isolation --wheel-dir /wheel . \
  && /opt/envproof/bin/pip install --no-cache-dir --no-deps /wheel/*.whl
 
-FROM python:3.13-slim AS base
+FROM python:3.15-slim AS base
 ENV PATH=/opt/envproof/bin:$PATH PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin envproof
 COPY --from=build /opt/envproof /opt/envproof
